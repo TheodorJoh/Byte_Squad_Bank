@@ -4,8 +4,7 @@ using System.Text;
 
 namespace Byte_Squad_Bank.Modules
 {
-    internal class User
+    public class User
     {
-        fdsgjld
     }
 }

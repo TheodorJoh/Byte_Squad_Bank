@@ -1,4 +1,4 @@
-﻿namespace Byte_Squad_Bank
+﻿ namespace Byte_Squad_Bank
 {
     internal class Program
     {
