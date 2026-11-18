@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Byte_Squad_Bank.Modules
 {
-    public class User
+    abstract class User
     {
     }
 }
