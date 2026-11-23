@@ -13,14 +13,15 @@ namespace Byte_Squad_Bank.Modules
             Console.WriteLine($"Välkommen {customer.Username}");
             while (true)
             {
-                Console.WriteLine("1. Se dina konton och saldon");
+                Console.Clear();
+                Console.WriteLine("1. Visa konton och saldon");
                 Console.WriteLine("2. Gör en överföring mellan konton");
                 Console.WriteLine("3. Gör en överföring till annan kund");
                 Console.WriteLine("4. Sätt in pengar");
                 Console.WriteLine("5. Ta ut pengar");
                 Console.WriteLine("6. Skapa nytt konto");
                 Console.WriteLine("7. Ta ett lån");
-                Console.WriteLine("8. Se transaktioner");
+                Console.WriteLine("8. Visa transaktioner");
                 Console.WriteLine("9. Logga ut");
                 while (true)
                 {
@@ -85,9 +86,11 @@ namespace Byte_Squad_Bank.Modules
             Console.WriteLine($"Välkommen {admin.Username}");
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine("1. Skapa ny användare");
                 Console.WriteLine("2. Uppdatera växelkursen");
-                Console.WriteLine("3. Logga ut");
+                Console.WriteLine("3. Visa alla användare");
+                Console.WriteLine("4. Logga ut");
                 while (true)
                 {
                     Console.Write("Välj (1-3): ");
@@ -121,12 +124,8 @@ namespace Byte_Squad_Bank.Modules
                     default:
                         break;
                 }
+                WaitForEnter();
             }
-        }
-
-        public void ShowOwnerMenu(SystemOwner owner)
-        {
-
         }
 
         public void WaitForEnter()
