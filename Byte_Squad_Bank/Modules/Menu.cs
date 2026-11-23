@@ -89,7 +89,51 @@ namespace Byte_Squad_Bank.Modules
             
         public void ShowAdminMenu(Admin admin)
         {
-
+            int menuChoice;
+            Console.Clear();
+            Console.WriteLine($"Välkommen {Admin.Username}");
+            while (true)
+            {
+                Console.WriteLine("1. Skapa ny användare");
+                Console.WriteLine("2. Uppdatera växelkursen");
+                Console.WriteLine("3. Logga ut");
+                while (true)
+                {
+                    Console.Write("Välj (1-3): ");
+                    try
+                    {
+                        menuChoice = Int32.Parse(Console.ReadLine());
+                        if (menuChoice < 1 || menuChoice > 3)
+                        {
+                            throw new ArgumentOutOfRangeException();
+                        }
+                        break;
+                    }
+                    catch (FormatException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer!"); }
+                    catch (ArgumentOutOfRangeException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer mellan 1-3"); }
+                    catch (OverflowException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer mellan 1-3"); }
+                }
+                Console.WriteLine("");
+                //Calls the method that matches the users choice.
+                switch (menuChoice)
+                {
+                    //
+                    case 1:
+                        Console.Clear();
+                        //CreatePrivateCustomer()
+                        break;
+                    case 2:
+                        Console.Clear();
+                        //UpdateRates()
+                        break;
+                    case 9:
+                        Console.Clear();
+                        //Logout()
+                        return;
+                    default:
+                        break;
+                }
+            }
         }
 
         public void ShowOwnerMenu(SystemOwner owner)
