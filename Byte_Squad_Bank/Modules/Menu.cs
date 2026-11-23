@@ -40,50 +40,41 @@ namespace Byte_Squad_Bank.Modules
                 }
                 Console.WriteLine("");
                 //Calls the method that matches the users choice.
+                Console.Clear();
                 switch (menuChoice)
                 {
-                    //
                     case 1:
-                        Console.Clear();
                         //ShowAccounts();
                         break;
                     case 2:
-                        Console.Clear();
                         //TransferToAccount
                         break;
                     case 3:
-                        Console.Clear();
                         //TransferToCustomer
                         break;
                     case 4:
-                        Console.Clear();
                         //DepositMoney()
                         break;
                     case 5:
-                        Console.Clear();
                         //WithdrawMoney()
                         break;
                     case 6:
-                        Console.Clear();
                         //CreateAccunt()
                         break;
                     case 7:
-                        Console.Clear();
                         //TakeLoan()
                         break;
                     case 8:
-                        Console.Clear();
                         //ShowTransactions()
                         break;
-                    //
-                    // Case 9 logs the user out, resetting them back into the login loop.
                     case 9:
-                        Console.Clear();
+                        // Case 9 logs the user out, resetting them back into the login loop.
                         //Logout()
                         return;
                     default:
                         break;
                 }
+                WaitForEnter();
             }
         }
             
@@ -91,7 +82,7 @@ namespace Byte_Squad_Bank.Modules
         {
             int menuChoice;
             Console.Clear();
-            Console.WriteLine($"Välkommen {Admin.Username}");
+            Console.WriteLine($"Välkommen {admin.Username}");
             while (true)
             {
                 Console.WriteLine("1. Skapa ny användare");
@@ -115,19 +106,16 @@ namespace Byte_Squad_Bank.Modules
                 }
                 Console.WriteLine("");
                 //Calls the method that matches the users choice.
+                Console.Clear();
                 switch (menuChoice)
                 {
-                    //
-                    case 1:
-                        Console.Clear();
+                    case 1:       
                         //CreatePrivateCustomer()
                         break;
                     case 2:
-                        Console.Clear();
                         //UpdateRates()
                         break;
-                    case 9:
-                        Console.Clear();
+                    case 3:
                         //Logout()
                         return;
                     default:
@@ -139,6 +127,13 @@ namespace Byte_Squad_Bank.Modules
         public void ShowOwnerMenu(SystemOwner owner)
         {
 
+        }
+
+        public void WaitForEnter()
+        {
+            Console.WriteLine();
+            Console.WriteLine("Klicka enter för att komma till huvudmenyn");
+            Console.ReadLine();
         }
     }
 }
