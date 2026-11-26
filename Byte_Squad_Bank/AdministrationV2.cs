@@ -6,19 +6,13 @@ using System.Text;
 
 namespace Byte_Squad_Bank
 {
-    internal class AdministrationV2
+    internal class AdministrationV2 : User
     {
-
-        public List<int> IDList = new List<int>();
-        public List<string> PasswordList = new List<string>();
-        public List<string> UserNameList = new List<string>();
 
         public void AdminOptions()
         {
 
-            AdministrationV2 admin = new AdministrationV2();
-
-            //admin.IDList = IDList;
+            AdministrationV2 Admin = new AdministrationV2();
 
             IDList.Add(0);
             IDList.Add(1);
@@ -29,13 +23,35 @@ namespace Byte_Squad_Bank
             UserNameList.Add("username");
             UserNameList.Add("pepe");
 
-            Console.WriteLine("" + IDList[0] + " " + PasswordList[0] + " " + UserNameList[0]);
-
-
             int makeWhileWork = 0;
+
+            string adminUserName = "admin";
+            string adminPassword = "LetAdminWork";
+
+            Console.WriteLine("AdminName: ");
+            string loginAsadminUserName = Console.ReadLine();
+            Console.WriteLine("password: ");
+            string loginAsadminPassword = Console.ReadLine();
+
+            if (adminUserName == loginAsadminUserName && adminPassword == loginAsadminPassword)
+            {
+
+                Console.WriteLine("You have loggin as Admin");
+
+            }
+
+            else
+            {
+
+                Console.WriteLine("Wrong password or admin name");
+                makeWhileWork = 1;
+            }
+
 
             while (makeWhileWork == 0)
             {
+
+                
                 Console.WriteLine("Hello what do you want to do?");
                 Console.WriteLine("1: add a new user");
                 Console.WriteLine("2: Edit a existing user");
@@ -49,7 +65,7 @@ namespace Byte_Squad_Bank
 
                     case "1":
 
-
+                        //Admin.creatNewUser();
 
                         Console.WriteLine("User name");
 
@@ -59,8 +75,51 @@ namespace Byte_Squad_Bank
                         string NewPassword = Console.ReadLine();
 
                         int newID = IDList.Count;
-                        Console.WriteLine(newID);
-                        
+
+                        int ShowNummber = IDList.Count;
+                        int stop = 0;
+
+                        for (int i = 0; i < ShowNummber; i++)
+                        {
+
+                            if (NewName == UserNameList[i] || NewPassword == PasswordList[i])
+                            {
+
+                                Console.WriteLine("The password or username alrady exists");
+                                stop = 67;
+
+                                break;
+
+                            }
+
+                        }
+
+                        for (int i = 0; i < ShowNummber; i++)
+                        {
+
+                            if (i != IDList[i])
+                            {
+
+                                newID = i;
+
+                                IDList.Insert(newID, newID);
+                                UserNameList.Insert(newID, NewName);
+                                PasswordList.Insert(newID, NewPassword);
+                                stop = 67;
+                                break;
+
+                            }
+
+                        }
+
+
+                        if (stop == 67)
+                        {
+
+                            break;
+
+                        }
+
                         UserNameList.Add(NewName);
                         PasswordList.Add(NewPassword);
                         IDList.Add(newID);
@@ -72,14 +131,13 @@ namespace Byte_Squad_Bank
 
                         Console.WriteLine("which user do you want to edit?");
 
-                        int ShowNummber = IDList.Count;
+                        ShowNummber = IDList.Count;
 
-                       // Console.WriteLine(ShowNummber);
 
                         for (int i = 0; i < ShowNummber; i++)
                         {
 
-                            Console.WriteLine("Username: " + UserNameList[i] + "Password: " + PasswordList[i] + "ID: " + IDList[i]);
+                            Console.WriteLine("|| Username: " + UserNameList[i] + " || Password: " + PasswordList[i] + " || ID: " + IDList[i]);
 
                         }
 
@@ -109,13 +167,28 @@ namespace Byte_Squad_Bank
                             string EditUserName = Console.ReadLine();
                             string EditPassword = Console.ReadLine();
 
+                            for (int i = 0; i < ShowNummber; i++)
+                            {
+
+                                if (EditUserName == UserNameList[i] || EditPassword == PasswordList[i])
+                                {
+
+                                    Console.WriteLine("The password or username alrady exists");
+                           
+                                    break;
+
+                                }
+
+                            }
+
+
                             UserNameList.Remove(UserNameList[EditUser]);
                             PasswordList.Remove(PasswordList[EditUser]);
                             IDList.Remove(IDList[EditUser]);
 
-                            UserNameList.Add(EditUserName);
-                            PasswordList.Add(EditPassword); 
-                            IDList.Add(EditUser);
+                            IDList.Insert(EditUser, EditUser);
+                            UserNameList.Insert(EditUser, EditUserName);
+                            PasswordList.Insert(EditUser, EditPassword);
 
 
                         }
@@ -134,7 +207,7 @@ namespace Byte_Squad_Bank
                         for (int i = 0; i < ShowNummber; i++)
                         {
 
-                            Console.WriteLine("Username: " + UserNameList[i] + "Password: " + PasswordList[i] + "ID: " + IDList[i]);
+                            Console.WriteLine("|| Username: " + UserNameList[i] + " || Password: " + PasswordList[i] + " || ID: " + IDList[i]);
 
                         }
 
@@ -166,8 +239,6 @@ namespace Byte_Squad_Bank
                             PasswordList.Remove(PasswordList[DeleteUser]);
                             IDList.Remove(IDList[DeleteUser]);
 
-
-
                         }
 
 
@@ -177,18 +248,14 @@ namespace Byte_Squad_Bank
 
                         ShowNummber = IDList.Count;
 
-                        Console.WriteLine(ShowNummber);
+                        Console.WriteLine("The nummber of users: " + ShowNummber);
 
                         for (int i = 0; i < ShowNummber; i++)
                         {
 
-                            Console.WriteLine("Username: " + UserNameList[i] + "Password: " + PasswordList[i] + "ID: " + IDList[i]);
+                            Console.WriteLine("|| Username: " + UserNameList[i] + " || Password: " + PasswordList[i] + " || ID: " + IDList[i]);
 
                         }
-
-
-                       // admin.ShowUsers();
-
 
                         break;
 
@@ -202,9 +269,8 @@ namespace Byte_Squad_Bank
 
                 }
             }
-        
-        
-        
+
         }
+
     }
 }
