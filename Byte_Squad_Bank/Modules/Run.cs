@@ -34,7 +34,12 @@ namespace Byte_Squad_Bank.Modules
                         enteredPinCode = -1;
                     }
                     Console.WriteLine("");
-                    if (Byte_Squad_Bank.CheckLogin(enteredUsername, enteredPinCode, out User LoggedInUser))
+                    if (Byte_Squad_Bank.CheckUserLogin(enteredUsername, enteredPinCode, out User LoggedInUser))
+                    {
+
+                    }
+
+                    if (Byte_Squad_Bank.CheckAdminLogin(string username, string password, out Admin admin)) 
                     {
 
                     }

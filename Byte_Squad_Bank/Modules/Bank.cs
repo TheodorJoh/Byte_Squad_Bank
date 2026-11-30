@@ -17,7 +17,7 @@ namespace Byte_Squad_Bank.Modules
 
 
 
-        public bool CheckUserLogin(string username, string password, out User user)
+        public bool CheckUserLogin(string username, int password, out User user)
         {
             foreach (User LoopUser in Users.username)
             {
@@ -31,7 +31,7 @@ namespace Byte_Squad_Bank.Modules
             return false;
         }
 
-        public bool CheckAdminLogin(string username, string password, out Admin admin)
+        public bool CheckAdminLogin(string username, int password, out Admin admin)
         {
             foreach (User LoopAdmin in Admins.username)
             {
