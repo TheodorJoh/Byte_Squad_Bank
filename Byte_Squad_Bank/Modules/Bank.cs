@@ -6,54 +6,120 @@ namespace Byte_Squad_Bank.Modules
 {
     public class Bank
     {
-        public List<User> Users { get; set; }
+        private List<User> users = new List<User>();
 
-        public List<Admin> Admins {  get; set; }
         public string BankName { get; set; }
         public Bank(string Bankname)
         {
             BankName = Bankname;
-            Users = new List<User>();
-            Admins = new List<Admin>();
+            users = new List<User>();
+
+            users.Add(new Admin(nextUserID++, "Anas", "12345"));
+            users.Add(new PrivateCustomer(nextUserID++, "Theodor", "123"));
         }
 
-        public void AddUser(string Username, string Pincode)
-        {
-            User NewUser = new User(Username, Pincode);
-            Users.Add(NewUser);
-        }
+        private int nextUserID = 1;
 
-        public void AddAdmin(string Username, string Pincode)
+        public bool CheckLogin(string username, string password, out User user)
         {
-            Admin NewAdmin = new Admin(Username, Pincode);
-            Admins.Add(NewAdmin);
-        }
-
-        public bool CheckUserLogin(string username, string password, out User user)
-        {
-            foreach (User LoopUser in Users)
+           foreach (User LoopUser in users)
             {
                 if (LoopUser.Username == username && LoopUser.Pincode == password)
                 {
                     user = LoopUser;
                     return true;
                 }
-            }
+           }
             user = null;
             return false;
         }
 
-        public bool CheckAdminLogin(string username, string password, out Admin admin)
+
+        public User? CreateUser(string username, string pincode, string role)
         {
-            foreach (Admin LoopAdmin in Admins)
+            if (string.IsNullOrWhiteSpace(username))
             {
-                if (LoopAdmin.Username == username && LoopAdmin.Pincode == password)
+                return null;
+            }
+
+            username = username.Trim();
+
+            // kollar så att användarnamnet inte redan finns
+            foreach (User existingUser in users)
+            {
+                if (existingUser.Username.Equals(username,
+                    StringComparison.OrdinalIgnoreCase))
                 {
-                    admin = LoopAdmin;
+                    return null;
+                }
+            }
+
+            User user;
+
+            // Skapar rätt användartyp.
+            if (role == "Customer")
+            {
+                user = new PrivateCustomer(nextUserID, username, pincode);
+            }
+            else if (role == "Admin")
+            {
+                user = new Admin(nextUserID, username, pincode);
+            }
+            else
+            {
+                return null;
+            }
+
+            // Sparar användaren och ökar ID till nästa gång.
+            users.Add(user);
+            nextUserID++;
+
+            return user;
+        }
+
+        // Visar alla användare i listan.
+        public void ShowUsers()
+        {
+            Console.WriteLine("\n Alla användare");
+
+            foreach (User user in users)
+            {
+                Console.WriteLine(
+                    $"ID: {user.UserID} | Namn: {user.Username} | Roll: {user.GetType().Name}");
+            }
+        }
+
+        // ändrar användarnamnet för en användare
+        public bool ChangeUsername(int userID, string newUsername)
+        {
+            if (string.IsNullOrWhiteSpace(newUsername))
+            {
+                return false;
+            }
+
+            newUsername = newUsername.Trim();
+
+            // Kontrollerar så att ingen annan har samma namn
+            foreach (User user in users)
+            {
+                if (user.UserID != userID &&
+                    user.Username.Equals(newUsername,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    return false;
+                }
+            }
+
+            // letar efter användaren med rätt id
+            foreach (User user in users)
+            {
+                if (user.UserID == userID)
+                {
+                    user.ChangeUsername(newUsername);
                     return true;
                 }
             }
-            admin = null;
+
             return false;
         }
     }

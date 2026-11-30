@@ -4,22 +4,12 @@ using System.Text;
 
 namespace Byte_Squad_Bank.Modules
 {
-    public class Admin
+    // Administratören ärver från User.
+    public class Admin : User
     {
-        public string Username { get; set; }
-        public string Pincode { get; set; }
-
-
-
-        public Admin(string username, string pincode)
+        public Admin(int userID, string username, string Pincode)
+            : base(userID, username, Pincode)
         {
-            Username = username;
-            Pincode = pincode;
-        }
-
-        public bool CheckPincode(string enteredPincode)
-        {
-            return Pincode == enteredPincode;
         }
     }
 }

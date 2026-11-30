@@ -7,12 +7,7 @@ namespace Byte_Squad_Bank.Modules
     public class Menu
     {
 
-        public void ShowAccounts() { }
-        public void TransferOwn() { }
-        public void TransferToCustomer() { }
-        public void Deposit() { }
-        public void Withdraw() { }
-        public static void ShowCustomerMenu(User customer)
+        public static void ShowCustomerMenu(PrivateCustomer customer, Bank bank)
         {
             int menuChoice;
             Console.Clear();
@@ -85,7 +80,7 @@ namespace Byte_Squad_Bank.Modules
             }
         }
             
-        public static void ShowAdminMenu(Admin admin)
+        public static void ShowAdminMenu(Admin admin, Bank bank)
         {
             int menuChoice;
             Console.Clear();
@@ -99,7 +94,7 @@ namespace Byte_Squad_Bank.Modules
                 Console.WriteLine("4. Logga ut");
                 while (true)
                 {
-                    Console.Write("Välj (1-3): ");
+                    Console.Write("Välj (1-4): ");
                     try
                     {
                         menuChoice = Int32.Parse(Console.ReadLine());
@@ -118,13 +113,16 @@ namespace Byte_Squad_Bank.Modules
                 Console.Clear();
                 switch (menuChoice)
                 {
-                    case 1:       
-                        //CreatePrivateCustomer()
+                    case 1:
+                        HandleCreateUser(bank);
                         break;
                     case 2:
                         //UpdateRates()
                         break;
                     case 3:
+                        ShowUsers(bank);
+                        break;
+                    case 4:
                         //Logout()
                         return;
                     default:
@@ -132,6 +130,57 @@ namespace Byte_Squad_Bank.Modules
                 }
                 Helper_Methods.WaitForEnter();
             }
+        }
+        private static void HandleCreateUser(Bank bank)
+        {
+            Console.Write("Användarnamn: ");
+            string username = Console.ReadLine() ?? "";
+
+            Console.Write("Pincode: ");
+            string pincode = Console.ReadLine() ?? "";
+
+            Console.WriteLine("1. Customer");
+            Console.WriteLine("2. Admin");
+            Console.WriteLine("3. SystemOwner");
+            Console.Write("Välj roll: ");
+
+            string? choice = Console.ReadLine();
+            string role = "";
+
+            if (choice == "1")
+                role = "Customer";
+            else if (choice == "2")
+                role = "Admin";
+            else if (choice == "3")
+                role = "SystemOwner";
+
+            User? user = bank.CreateUser(username, pincode, role);
+
+            if (user != null)
+                Console.WriteLine("Användaren skapades!");
+            else
+                Console.WriteLine("Kunde inte skapa användaren.");
+        }
+
+        private static void ChangeUsername(Bank bank)
+        {
+            Console.Write("Användarens ID: ");
+
+            if (!int.TryParse(Console.ReadLine(), out int userID))
+            {
+                Console.WriteLine("Ogiltigt ID.");
+                return;
+            }
+
+            Console.Write("Nytt användarnamn: ");
+            string newUsername = Console.ReadLine() ?? "";
+
+            bool changed = bank.ChangeUsername(userID, newUsername);
+
+            if (changed)
+                Console.WriteLine("Användarnamnet ändrades!");
+            else
+                Console.WriteLine("Kunde inte ändra användarnamnet.");
         }
     }
 }
