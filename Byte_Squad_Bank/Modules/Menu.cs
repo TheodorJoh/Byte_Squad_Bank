@@ -6,6 +6,12 @@ namespace Byte_Squad_Bank.Modules
 {
     public class Menu
     {
+
+        public void ShowAccounts() { }
+        public void TransferOwn() { }
+        public void TransferToCustomer() { }
+        public void Deposit() { }
+        public void Withdraw() { }
         public static void ShowCustomerMenu(User customer)
         {
             int menuChoice;
