@@ -8,7 +8,7 @@ namespace Byte_Squad_Bank
         {
 
 
-            AdministrationV2 admin = new AdministrationV2();
+            Administration admin = new Administration();
 
             admin.AdminOptions();
 
