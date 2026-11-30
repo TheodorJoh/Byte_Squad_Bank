@@ -14,7 +14,7 @@ namespace Byte_Squad_Bank.Modules
         }
 
 
-        public bool CheckLogin(string username, string password, out User user)
+        public bool CheckLogin(string username, int password, out User user)
         {
             foreach (User LoopUser in Users.username)
             {
