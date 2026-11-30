@@ -15,7 +15,7 @@ namespace Byte_Squad_Bank.Modules
             {
                 Console.WriteLine("Välkommen till Byte Squad Bank!!!");
                 Console.WriteLine();
-                Console.WriteLine("Skriv in dian inloggningsuppgifter för att logga in!");
+                Console.WriteLine("Skriv in dina inloggningsuppgifter för att logga in!");
                 while (true)
                 {
                     Console.Write("Användarnamn: ");
