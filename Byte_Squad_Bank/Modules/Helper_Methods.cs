@@ -45,5 +45,12 @@ namespace Byte_Squad_Bank.Modules
             }
             return Input;
         }
+
+        public static void WaitForEnter()
+        {
+            Console.WriteLine();
+            Console.WriteLine("Klicka enter för att komma tillbaka");
+            Console.ReadLine();
+        }
     }
     }

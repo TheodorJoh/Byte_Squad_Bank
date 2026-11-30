@@ -9,8 +9,10 @@ namespace Byte_Squad_Bank.Modules
         public void run()
         {
             Bank Byte_Squad_Bank = new Bank("Byte_Squad_Bank");
+            Byte_Squad_Bank.AddAdmin("Anas", "123");
+            Byte_Squad_Bank.AddUser("Theodor", "123");
             string enteredUsername;
-            int enteredPinCode;
+            string enteredPinCode;
             while (true)
             {
                 Console.WriteLine("Välkommen till Byte Squad Bank!!!");
@@ -21,28 +23,23 @@ namespace Byte_Squad_Bank.Modules
                     Console.Write("Användarnamn: ");
                     enteredUsername = Console.ReadLine();
                     Console.Write("Pin-kod (4 siffror): ");
-                    try
-                    {
-                        enteredPinCode = Int32.Parse(Console.ReadLine());
-                    }
-                    catch (FormatException)
-                    {
-                        enteredPinCode = -1;
-                    }
-                    catch (OverflowException)
-                    {
-                        enteredPinCode = -1;
-                    }
+                    enteredPinCode = Console.ReadLine();
                     Console.WriteLine("");
+
+                    if (Byte_Squad_Bank.CheckAdminLogin(enteredUsername, enteredPinCode, out Admin LoggedInAdmin))
+                    {
+                        Menu.ShowAdminMenu(LoggedInAdmin);
+                        break;
+                    }
                     if (Byte_Squad_Bank.CheckUserLogin(enteredUsername, enteredPinCode, out User LoggedInUser))
                     {
-
+                        Menu.ShowCustomerMenu(LoggedInUser);
+                        break;
                     }
 
-                    if (Byte_Squad_Bank.CheckAdminLogin(string username, string password, out Admin admin)) 
-                    {
+                    Console.WriteLine("Fel användarnamn eller pinkod");
+                    Helper_Methods.WaitForEnter();
 
-                    }
                 }
             }
         }

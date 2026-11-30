@@ -13,15 +13,27 @@ namespace Byte_Squad_Bank.Modules
         public Bank(string Bankname)
         {
             BankName = Bankname;
+            Users = new List<User>();
+            Admins = new List<Admin>();
         }
 
-
-
-        public bool CheckUserLogin(string username, int password, out User user)
+        public void AddUser(string Username, string Pincode)
         {
-            foreach (User LoopUser in Users.username)
+            User NewUser = new User(Username, Pincode);
+            Users.Add(NewUser);
+        }
+
+        public void AddAdmin(string Username, string Pincode)
+        {
+            Admin NewAdmin = new Admin(Username, Pincode);
+            Admins.Add(NewAdmin);
+        }
+
+        public bool CheckUserLogin(string username, string password, out User user)
+        {
+            foreach (User LoopUser in Users)
             {
-                if (LoopUser.username == username && LoopUser.password == password)
+                if (LoopUser.Username == username && LoopUser.Pincode == password)
                 {
                     user = LoopUser;
                     return true;
@@ -31,11 +43,11 @@ namespace Byte_Squad_Bank.Modules
             return false;
         }
 
-        public bool CheckAdminLogin(string username, int password, out Admin admin)
+        public bool CheckAdminLogin(string username, string password, out Admin admin)
         {
-            foreach (User LoopAdmin in Admins.username)
+            foreach (Admin LoopAdmin in Admins)
             {
-                if (LoopAdmin.username == username && Admins.password == password)
+                if (LoopAdmin.Username == username && LoopAdmin.Pincode == password)
                 {
                     admin = LoopAdmin;
                     return true;

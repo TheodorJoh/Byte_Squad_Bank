@@ -6,7 +6,7 @@ namespace Byte_Squad_Bank.Modules
 {
     public class Menu
     {
-        public void ShowCustomerMenu(PrivateCustomer customer)
+        public static void ShowCustomerMenu(User customer)
         {
             int menuChoice;
             Console.Clear();
@@ -75,11 +75,11 @@ namespace Byte_Squad_Bank.Modules
                     default:
                         break;
                 }
-                WaitForEnter();
+                Helper_Methods.WaitForEnter();
             }
         }
             
-        public void ShowAdminMenu(Admin admin)
+        public static void ShowAdminMenu(Admin admin)
         {
             int menuChoice;
             Console.Clear();
@@ -97,15 +97,15 @@ namespace Byte_Squad_Bank.Modules
                     try
                     {
                         menuChoice = Int32.Parse(Console.ReadLine());
-                        if (menuChoice < 1 || menuChoice > 3)
+                        if (menuChoice < 1 || menuChoice > 4)
                         {
                             throw new ArgumentOutOfRangeException();
                         }
                         break;
                     }
                     catch (FormatException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer!"); }
-                    catch (ArgumentOutOfRangeException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer mellan 1-3"); }
-                    catch (OverflowException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer mellan 1-3"); }
+                    catch (ArgumentOutOfRangeException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer mellan 1-4"); }
+                    catch (OverflowException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer mellan 1-4"); }
                 }
                 Console.WriteLine("");
                 //Calls the method that matches the users choice.
@@ -124,15 +124,8 @@ namespace Byte_Squad_Bank.Modules
                     default:
                         break;
                 }
-                WaitForEnter();
+                Helper_Methods.WaitForEnter();
             }
-        }
-
-        public void WaitForEnter()
-        {
-            Console.WriteLine();
-            Console.WriteLine("Klicka enter för att komma till huvudmenyn");
-            Console.ReadLine();
         }
     }
 }
