@@ -16,7 +16,7 @@ namespace Byte_Squad_Bank.Modules
         };
         public decimal Convert(decimal Amount, Currency fromCurrency, Currency toCurrency)
         {
-            decimal result = (Amount * RatesToSEK[fromCurrency.Code]) / RatesToSEK[toCurrency.Code]
+            decimal result = (Amount * RatesToSEK[fromCurrency.Code]) / RatesToSEK[toCurrency.Code];
             return Math.Round(result, 2);
         }
 
