@@ -6,11 +6,9 @@ namespace Byte_Squad_Bank.Modules
 {
     public class Run
     {
+        private Bank Byte_Squad_Bank = new Bank("Byte_Squad_Bank");
         public void run()
         {
-            Bank Byte_Squad_Bank = new Bank("Byte_Squad_Bank");
-            Byte_Squad_Bank.AddAdmin("Anas", "123");
-            Byte_Squad_Bank.AddUser("Theodor", "123");
             string enteredUsername;
             string enteredPinCode;
             while (true)
@@ -26,14 +24,17 @@ namespace Byte_Squad_Bank.Modules
                     enteredPinCode = Console.ReadLine();
                     Console.WriteLine("");
 
-                    if (Byte_Squad_Bank.CheckAdminLogin(enteredUsername, enteredPinCode, out Admin LoggedInAdmin))
+                    if (Byte_Squad_Bank.UserManagement.CheckLogin(enteredUsername, enteredPinCode, out User LoggedInUser))
                     {
-                        Menu.ShowAdminMenu(LoggedInAdmin);
-                        break;
-                    }
-                    if (Byte_Squad_Bank.CheckUserLogin(enteredUsername, enteredPinCode, out User LoggedInUser))
-                    {
-                        Menu.ShowCustomerMenu(LoggedInUser);
+                        if(LoggedInUser.GetType() == typeof(Admin))
+                        {
+                            Menu.ShowAdminMenu((Admin)LoggedInUser, Byte_Squad_Bank);
+                        }
+                        if (LoggedInUser.GetType() == typeof(PrivateCustomer))
+                        {
+                            Menu.ShowCustomerMenu((PrivateCustomer)LoggedInUser, Byte_Squad_Bank);
+                        }
+              
                         break;
                     }
 

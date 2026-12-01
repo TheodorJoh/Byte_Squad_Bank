@@ -6,7 +6,8 @@ namespace Byte_Squad_Bank.Modules
 {
     public class Menu
     {
-        public static void ShowCustomerMenu(User customer)
+
+        public static void ShowCustomerMenu(PrivateCustomer customer, Bank bank)
         {
             int menuChoice;
             Console.Clear();
@@ -79,7 +80,7 @@ namespace Byte_Squad_Bank.Modules
             }
         }
             
-        public static void ShowAdminMenu(Admin admin)
+        public static void ShowAdminMenu(Admin admin, Bank bank)
         {
             int menuChoice;
             Console.Clear();
@@ -93,7 +94,7 @@ namespace Byte_Squad_Bank.Modules
                 Console.WriteLine("4. Logga ut");
                 while (true)
                 {
-                    Console.Write("Välj (1-3): ");
+                    Console.Write("Välj (1-4): ");
                     try
                     {
                         menuChoice = Int32.Parse(Console.ReadLine());
@@ -112,13 +113,16 @@ namespace Byte_Squad_Bank.Modules
                 Console.Clear();
                 switch (menuChoice)
                 {
-                    case 1:       
-                        //CreatePrivateCustomer()
+                    case 1:
+                        HandleCreateUser(bank);
                         break;
                     case 2:
                         //UpdateRates()
                         break;
                     case 3:
+                        HandleShowUsers(bank);
+                        break;
+                    case 4:
                         //Logout()
                         return;
                     default:
@@ -126,6 +130,86 @@ namespace Byte_Squad_Bank.Modules
                 }
                 Helper_Methods.WaitForEnter();
             }
+        }
+
+        // --------------------------------------- Customer Handlers ---------------------------------------------------
+
+        public static void HandleShowAccounts(PrivateCustomer customer) 
+        { 
+          //Felix
+        }
+
+        public static void HandleTransferOwn(PrivateCustomer customer, Bank bank) { 
+            //Theodor
+        }
+
+        public static void HandleTransferTo(PrivateCustomer customer, Bank bank) 
+        { 
+            //Theodor
+        }
+
+        public static void HandleDeposit(PrivateCustomer customer) { 
+          //Felix
+        }
+
+        public static void HandleWithdraw(PrivateCustomer customer) { 
+            //Felix
+        }
+
+        public static void HandleAddAccount(PrivateCustomer customer, Bank bank) { 
+            //Felix
+        }
+
+        public static void HandleTakeLoan(PrivateCustomer customer, Bank bank) { 
+            //Albion
+        }
+
+        public static void HandleShowTransactions(PrivateCustomer customer) { 
+            //Theodor
+        }
+
+        // --------------------------------------  Admin Handlers ------------------------------------------------------
+        private static void HandleShowUsers(Bank bank)
+        {
+            bank.UserManagement.ShowUsers();
+        }
+        private static void HandleCreateUser(Bank bank)
+        {
+            Console.Write("Användarnamn: ");
+            string username = Console.ReadLine() ?? "";
+
+            Console.Write("Pincode: ");
+            string pincode = Console.ReadLine() ?? "";
+
+            Console.WriteLine("1. Customer");
+            Console.WriteLine("2. Admin");
+            Console.WriteLine("3. SystemOwner");
+            Console.Write("Välj roll: ");
+
+            string? choice = Console.ReadLine();
+            string role = "";
+
+            if (choice == "1")
+                role = "Customer";
+            else if (choice == "2")
+                role = "Admin";
+            else if (choice == "3")
+                role = "SystemOwner";
+
+            User? user = bank.UserManagement.CreateUser(username, pincode, role);
+
+            if (user != null)
+                Console.WriteLine("Användaren skapades!");
+            else
+                Console.WriteLine("Kunde inte skapa användaren.");
+        }
+
+        private static void HandleChangeUsername(Bank bank) { 
+            //Albion
+        }
+
+        private static void HandleUpdateRates(Admin admin, Bank bank) { 
+            //Theodor
         }
     }
 }
