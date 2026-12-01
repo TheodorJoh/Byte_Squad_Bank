@@ -24,7 +24,7 @@ namespace Byte_Squad_Bank.Modules
                     enteredPinCode = Console.ReadLine();
                     Console.WriteLine("");
 
-                    if (Byte_Squad_Bank.CheckLogin(enteredUsername, enteredPinCode, out User LoggedInUser))
+                    if (Byte_Squad_Bank.UserManagement.CheckLogin(enteredUsername, enteredPinCode, out User LoggedInUser))
                     {
                         if(LoggedInUser.GetType() == typeof(Admin))
                         {

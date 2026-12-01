@@ -120,7 +120,7 @@ namespace Byte_Squad_Bank.Modules
                         //UpdateRates()
                         break;
                     case 3:
-                        ShowUsers(bank);
+                        HandleShowUsers(bank);
                         break;
                     case 4:
                         //Logout()
@@ -130,6 +130,48 @@ namespace Byte_Squad_Bank.Modules
                 }
                 Helper_Methods.WaitForEnter();
             }
+        }
+
+        // --------------------------------------- Customer Handlers ---------------------------------------------------
+
+        public static void HandleShowAccounts(PrivateCustomer customer) 
+        { 
+          //Felix
+        }
+
+        public static void HandleTransferOwn(PrivateCustomer customer, Bank bank) { 
+            //Theodor
+        }
+
+        public static void HandleTransferTo(PrivateCustomer customer, Bank bank) 
+        { 
+            //Theodor
+        }
+
+        public static void HandleDeposit(PrivateCustomer customer) { 
+          //Felix
+        }
+
+        public static void HandleWithdraw(PrivateCustomer customer) { 
+            //Felix
+        }
+
+        public static void HandleAddAccount(PrivateCustomer customer, Bank bank) { 
+            //Felix
+        }
+
+        public static void HandleTakeLoan(PrivateCustomer customer, Bank bank) { 
+            //Albion
+        }
+
+        public static void HandleShowTransactions(PrivateCustomer customer) { 
+            //Theodor
+        }
+
+        // --------------------------------------  Admin Handlers ------------------------------------------------------
+        private static void HandleShowUsers(Bank bank)
+        {
+            bank.UserManagement.ShowUsers();
         }
         private static void HandleCreateUser(Bank bank)
         {
@@ -154,7 +196,7 @@ namespace Byte_Squad_Bank.Modules
             else if (choice == "3")
                 role = "SystemOwner";
 
-            User? user = bank.CreateUser(username, pincode, role);
+            User? user = bank.UserManagement.CreateUser(username, pincode, role);
 
             if (user != null)
                 Console.WriteLine("Användaren skapades!");
@@ -162,25 +204,12 @@ namespace Byte_Squad_Bank.Modules
                 Console.WriteLine("Kunde inte skapa användaren.");
         }
 
-        private static void ChangeUsername(Bank bank)
-        {
-            Console.Write("Användarens ID: ");
+        private static void HandleChangeUsername(Bank bank) { 
+            //Albion
+        }
 
-            if (!int.TryParse(Console.ReadLine(), out int userID))
-            {
-                Console.WriteLine("Ogiltigt ID.");
-                return;
-            }
-
-            Console.Write("Nytt användarnamn: ");
-            string newUsername = Console.ReadLine() ?? "";
-
-            bool changed = bank.ChangeUsername(userID, newUsername);
-
-            if (changed)
-                Console.WriteLine("Användarnamnet ändrades!");
-            else
-                Console.WriteLine("Kunde inte ändra användarnamnet.");
+        private static void HandleUpdateRates(Admin admin, Bank bank) { 
+            //Theodor
         }
     }
 }
