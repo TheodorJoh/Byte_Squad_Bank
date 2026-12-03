@@ -22,9 +22,13 @@ namespace Byte_Squad_Bank.Modules
 
         }
 
-        public void Withdraw(decimal amount) 
-        { 
-        
+        public void Withdraw(decimal amount)
+        {
+
+
         }
+
+
+
     }
 }

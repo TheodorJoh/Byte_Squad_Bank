@@ -6,8 +6,12 @@ namespace Byte_Squad_Bank
     {
         static void Main(string[] args)
         {
-            Run App = new Run();
-            App.run();
+            //Run App = new Run();
+            //App.run();
+            KontoAnvändnig test = new KontoAnvändnig();
+
+            test.AnvänderKonton();
+
         }
     }
 }
