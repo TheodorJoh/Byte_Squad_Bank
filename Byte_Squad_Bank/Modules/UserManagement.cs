@@ -76,7 +76,17 @@ namespace Byte_Squad_Bank.Modules
                     $"ID: {user.UserID} | Namn: {user.Username} | Roll: {user.GetType().Name}");
             }
         }
-
+        public User? FindUser(string username)
+        {
+            foreach (User Customer in users)
+            {
+                if (Customer.Username == username)
+                {
+                    return Customer;
+                }
+            }
+            return null;
+        }
         // ändrar användarnamnet för en användare
         public bool ChangeUsername(int userID, string newUsername)
         {
@@ -110,5 +120,7 @@ namespace Byte_Squad_Bank.Modules
 
             return false;
         }
+
+
     }
 }

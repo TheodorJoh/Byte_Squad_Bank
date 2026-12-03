@@ -141,10 +141,46 @@ namespace Byte_Squad_Bank.Modules
 
         public static void HandleTransferOwn(PrivateCustomer customer, Bank bank) { 
             //Theodor
+            
         }
 
-        public static void HandleTransferTo(PrivateCustomer customer, Bank bank) 
-        { 
+        public static void HandleTransferTo(PrivateCustomer SenderCustomer, Bank bank) 
+        {
+            Console.WriteLine("--- Transfer to another customer ---");
+            while(true) { 
+                Console.WriteLine("Skriv in användarnamnet på kunden du vill skicka pengar till!");
+                Console.Write("Användarnamn: ");
+                string Username = Console.ReadLine();
+                User ReceivingCustomer = bank.UserManagement.FindUser(Username);
+                if(ReceivingCustomer == null)
+                {
+                    Console.WriteLine("Användare hittades inte");
+                }
+                else 
+                {
+                    break;       
+                }
+            }
+            List<Account> SendersAccounts = User.GetAccounts(SenderCustomer);
+            List<Account> ReceiversAccounts = User.GetAccounts(SenderCustomer);
+            while(true) { 
+                User.ShowAccounts(SenderCustomer);
+                int AccountChoice = Helper_Methods.ReadInt("Vilket konto vill du skicka pengarna från?", 1, SendersAccounts.Count());
+                Console.WriteLine("Hur mycket vill du skicka?");
+                int amount = Helper_Methods.ReadInt("Antal: ");
+                if (SendersAccounts[AccountChoice].Balance < amount)             
+                {
+                    Console.WriteLine("Du har inte tillräckligt med pengar på detta konto!");
+                }
+                else 
+                {
+                    SendersAccounts[AccountChoice].Withdraw(amount);
+                    ReceiversAccounts[0].Deposit(amount);
+                    break;
+                }
+            }
+
+
             //Theodor
         }
 
