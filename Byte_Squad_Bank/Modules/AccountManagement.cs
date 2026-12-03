@@ -19,6 +19,8 @@ namespace Byte_Squad_Bank.Modules
 
         public void AddCheckingAccount(PrivateCustomer customer, string name, Currency currency)
         {
+            CheckingsAccount NewAccount = new CheckingsAccount("Lönekonto", currency, 0);
+            customer.Accounts.Add(NewAccount);
             // Create a new account
             //Add new account to the customers list of accounts
         }

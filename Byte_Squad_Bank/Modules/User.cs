@@ -14,9 +14,10 @@ namespace Byte_Squad_Bank.Modules
 
         public string Pincode { get; set; }
 
-        private List<Account> Accounts = new List<Account>();
 
-        private 
+        private List<Account> _Accounts {  get; set; }
+        public List<Account> Accounts { get { return _Accounts; } set { _Accounts = value; } }
+
 
         // Konstruktorn används när en ny användare skapas.
         // Den tar emot ID och användarnamn och sparar dem i objektet.
