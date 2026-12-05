@@ -52,5 +52,21 @@ namespace Byte_Squad_Bank.Modules
             Console.WriteLine("Klicka enter för att komma tillbaka");
             Console.ReadLine();
         }
+        
+        public static bool NoSpacesAndNull(string input)
+        {
+            if(input == null || input == "")
+            {
+                return false;
+            }
+            foreach(char c in input)
+            {
+                if(c == ' ')
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
     }
     }
