@@ -146,15 +146,24 @@ namespace Byte_Squad_Bank.Modules
 
         public static void HandleTransferTo(PrivateCustomer SenderCustomer, Bank bank) 
         {
-            Console.WriteLine("--- Transfer to another customer ---");
+            User ReceivingCustomer;
+            Console.WriteLine("--- Överföring till annan kund ---");
             while(true) { 
                 Console.WriteLine("Skriv in användarnamnet på kunden du vill skicka pengar till!");
                 Console.Write("Användarnamn: ");
                 string Username = Console.ReadLine();
-                User ReceivingCustomer = bank.UserManagement.FindUser(Username);
+                ReceivingCustomer = bank.UserManagement.FindUser(Username);
                 if(ReceivingCustomer == null)
                 {
                     Console.WriteLine("Användare hittades inte");
+                }
+                else if(ReceivingCustomer.GetType() == typeof(Admin))
+                {
+                    Console.WriteLine("Kan bara skicka pengar till kunder");
+                }
+                else if(ReceivingCustomer == SenderCustomer)
+                {
+                    Console.WriteLine("Du kan inte skicka till dig själv");
                 }
                 else 
                 {

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Text;
 
@@ -52,21 +53,45 @@ namespace Byte_Squad_Bank.Modules
             Console.WriteLine("Klicka enter för att komma tillbaka");
             Console.ReadLine();
         }
-        
+
         public static bool NoSpacesAndNull(string input)
         {
-            if(input == null || input == "")
+            if (input == null || input == "")
             {
                 return false;
             }
-            foreach(char c in input)
+            foreach (char c in input)
             {
-                if(c == ' ')
+                if (c == ' ')
                 {
                     return false;
                 }
             }
             return true;
         }
+
+        public static bool CheckPincode(User user)
+        {
+            while(true)
+            {
+                Console.Write("skriv in din pinkod för att fortsätta: ");
+                string enteredPincode = Console.ReadLine();
+
+                if (enteredPincode == user.Pincode)
+                {
+                    user.ResetPinAttemps();
+                    return true;
+                }
+
+                user.AddFailedPinAttempt();
+                if(user.LockedOut)
+                {
+                    Console.WriteLine("Du har använt dina tre försök och du utloggas nu!");
+                    return false;
+                }
+                Console.WriteLine("Fel pinkod, försök igen!");
+
+            }
+        }
     }
-    }
+}
