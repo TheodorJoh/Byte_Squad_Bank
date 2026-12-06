@@ -29,6 +29,7 @@ namespace Byte_Squad_Bank.Modules
 
                     if (Byte_Squad_Bank.UserManagement.CheckLogin(enteredUsername, enteredPinCode, out User LoggedInUser))
                     {
+                        LoggedInUser.ResetPinAttemps();
                         FailedLogins = 0;
                         if (LoggedInUser.GetType() == typeof(Admin))
                         {

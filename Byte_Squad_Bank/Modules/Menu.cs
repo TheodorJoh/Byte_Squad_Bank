@@ -77,6 +77,10 @@ namespace Byte_Squad_Bank.Modules
                         break;
                 }
                 Helper_Methods.WaitForEnter();
+                if (customer.LockedOut)
+                {
+                    return;
+                }
             }
         }
             
@@ -231,7 +235,7 @@ namespace Byte_Squad_Bank.Modules
             Console.WriteLine("3. SystemOwner");
             Console.Write("Välj roll: ");
 
-            string? choice = Console.ReadLine();
+            string? choice =  Console.ReadLine();
             string role = "";
 
             if (choice == "1")
