@@ -14,6 +14,25 @@ namespace Byte_Squad_Bank.Modules
 
         public string Pincode { get; set; }
 
+        private int FailedPinAttemps { get; set; }
+
+        public bool LockedOut { get; set; }
+
+        public void AddFailedPinAttempt()
+        {
+            FailedPinAttemps++;
+            if(FailedPinAttemps >= 3)
+            {
+                LockedOut = true;
+            }
+        }
+
+        public void ResetPinAttemps()
+        {
+            FailedPinAttemps = 0;
+            LockedOut = false;
+        }
+
 
         // Konstruktorn används när en ny användare skapas.
         // Den tar emot ID och användarnamn och sparar dem i objektet.
@@ -22,6 +41,8 @@ namespace Byte_Squad_Bank.Modules
             UserID = userID;
             Username = username;
             Pincode = pincode;
+            FailedPinAttemps = 0;
+            LockedOut = false;
         }
 
         // Metoden ändrar användarens nuvarande användarnamn till ett nytt.

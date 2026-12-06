@@ -15,6 +15,7 @@ namespace Byte_Squad_Bank.Modules
             string enteredPinCode;
             while (true)
             {
+                Console.Clear();
                 Console.WriteLine("Välkommen till Byte Squad Bank!!!");
                 Console.WriteLine();
                 Console.WriteLine("Skriv in dina inloggningsuppgifter för att logga in!");
@@ -28,7 +29,8 @@ namespace Byte_Squad_Bank.Modules
 
                     if (Byte_Squad_Bank.UserManagement.CheckLogin(enteredUsername, enteredPinCode, out User LoggedInUser))
                     {
-                        if(LoggedInUser.GetType() == typeof(Admin))
+                        FailedLogins = 0;
+                        if (LoggedInUser.GetType() == typeof(Admin))
                         {
                             Menu.ShowAdminMenu((Admin)LoggedInUser, Byte_Squad_Bank);
                         }
