@@ -10,6 +10,13 @@ namespace Byte_Squad_Bank.Modules
         public PrivateCustomer(int userID, string username, string Pincode)
             : base(userID, username, Pincode)
         {
+
         }
+        // här skapar jag en lista som sparar kundens bankkonton.
+        public List<Account> Accounts { get; set; } = new List<Account>();
+
+        // sparar kundens skuld när kunden tar lån
+        public decimal TotalDebt { get; set; }
+
     }
 }
