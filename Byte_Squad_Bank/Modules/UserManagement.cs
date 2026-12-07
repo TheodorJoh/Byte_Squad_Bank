@@ -71,6 +71,7 @@ namespace Byte_Squad_Bank.Modules
 
             if (user.GetType() == typeof(PrivateCustomer))
             {
+                accountManagement.AddUserToAccountsList(user.UserID);
                 accountManagement.AddCheckingAccount((PrivateCustomer)user, "PrivatKonto", Currency.SEK);
             }
 

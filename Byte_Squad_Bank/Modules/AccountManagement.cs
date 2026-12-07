@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Net.Http.Headers;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -18,8 +19,8 @@ namespace Byte_Squad_Bank.Modules
 
         public void AddCheckingAccount(PrivateCustomer customer, string name, Currency currency)
         {
-            CheckingsAccount NewAccount = new CheckingsAccount("Lönekonto", currency, 0);
-            userAccounts.Add(customer.UserID, NewAccount);
+            CheckingsAccount NewAccount = new CheckingsAccount(name, currency, 100); //Change balance back to 0 after testing is done // Theodor
+            userAccounts[customer.UserID].Add(NewAccount);
             // Create a new account
             //Add new account to the customers list of accounts
         }
@@ -35,6 +36,50 @@ namespace Byte_Squad_Bank.Modules
             //  Check that it is not the same account and that they have money
 
             //Convert the currency with the help of CurrencyManagement.Convert(amount, fromAccount.Currency, toAccount.Currency)
+        }
+
+        public List<Account> GetAccountsList(PrivateCustomer customer)
+        {
+            return userAccounts[customer.UserID];
+        }
+
+        public void ShowAccounts(PrivateCustomer customer)
+        {
+            List<Account> CustomerAccounts = GetAccountsList(customer);
+            if (CustomerAccounts.Count() == 0)
+            {
+                Console.WriteLine("Du har inga konton");
+            }
+            int counter = 1; 
+            Console.WriteLine("--- Dina konton ---");
+            foreach(Account account in CustomerAccounts)
+            {
+                Console.WriteLine($"{counter}. {account.Name} - {account.Balance:N2} {account.Currency.Code}");
+                counter++;
+            }
+        }
+
+        public Account ChooseAnAccount(PrivateCustomer customerSender, string AskedFor)
+        {
+            List<Account> SenderAccounts = GetAccountsList(customerSender);
+            if(SenderAccounts.Count() == 0)
+            {
+                Console.WriteLine("Du har inga konton");
+                return null;
+            }
+            Console.WriteLine($"{AskedFor}");
+            Console.WriteLine();
+            ShowAccounts(customerSender);
+            int AccountChoice = Helper_Methods.ReadInt($"Välj 1-{SenderAccounts.Count()}: ",1, SenderAccounts.Count());
+            return SenderAccounts[AccountChoice-1]; // -1 because the index of the list starts at 0 and the counter starts at 1.
+        }
+
+        public void AddUserToAccountsList(int userID)
+        {
+            if(!userAccounts.ContainsKey(userID)) 
+            {
+                userAccounts[userID] = new List<Account>();
+            }
         }
     }
 }

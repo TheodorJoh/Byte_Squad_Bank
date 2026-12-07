@@ -29,6 +29,48 @@ namespace Byte_Squad_Bank.Modules
             }
             return Input;
         }
+
+        public static decimal ReadDecimal(string AskedFor, int Min, int Max)
+        {
+            decimal Input;
+            while (true)
+            {
+                Console.Write(AskedFor);
+                try
+                {
+                    Input = decimal.Parse(Console.ReadLine());
+                    if (Input < Min || Input > Max)
+                    {
+                        throw new ArgumentOutOfRangeException();
+                    }
+                    break;
+                }
+                catch (ArgumentNullException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer!"); }
+                catch (FormatException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer!"); }
+                catch (ArgumentOutOfRangeException) { Console.WriteLine($"Ogiltigt val, var snäll och skriv in ett nummer mellan {Min}-{Max}"); }
+                catch (OverflowException) { Console.WriteLine($"Ogiltigt val, var snäll och skriv in ett nummer mellan {Min}-{Max}"); }
+            }
+            return Input;
+        }
+
+        public static decimal ReadDecimal(string AskedFor)
+        {
+            decimal Input;
+            while (true)
+            {
+                Console.Write(AskedFor);
+                try
+                {
+                    Input = decimal.Parse(Console.ReadLine());
+                    break;
+                }
+                catch (ArgumentNullException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer!"); }
+                catch (FormatException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer!"); }
+                catch (OverflowException) { Console.WriteLine("Ogiltigt val, numret är för stort!"); }
+            }
+            return Input;
+        }
+
         public static int ReadInt(string AskedFor)
         {
             int Input;
