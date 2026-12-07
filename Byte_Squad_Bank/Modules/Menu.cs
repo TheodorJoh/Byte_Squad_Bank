@@ -1,5 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Metrics;
+using System.Reflection;
+using System.Security.Principal;
 using System.Text;
 
 namespace Byte_Squad_Bank.Modules
@@ -46,13 +49,13 @@ namespace Byte_Squad_Bank.Modules
                 switch (menuChoice)
                 {
                     case 1:
-                        //ShowAccounts();
+                        HandleShowAccounts(customer, bank);
                         break;
                     case 2:
                         //TransferToAccount
                         break;
                     case 3:
-                        //TransferToCustomer
+                        HandleTransferTo(customer, bank);
                         break;
                     case 4:
                         //DepositMoney()
@@ -77,9 +80,13 @@ namespace Byte_Squad_Bank.Modules
                         break;
                 }
                 Helper_Methods.WaitForEnter();
+                if (customer.LockedOut)
+                {
+                    return;
+                }
             }
         }
-            
+
         public static void ShowAdminMenu(Admin admin, Bank bank)
         {
             int menuChoice;
@@ -134,55 +141,108 @@ namespace Byte_Squad_Bank.Modules
 
         // --------------------------------------- Customer Handlers ---------------------------------------------------
 
-        public static void HandleShowAccounts(PrivateCustomer customer) 
-        { 
-          //Felix
-        }
-
-        public static void HandleTransferOwn(PrivateCustomer customer, Bank bank) { 
-            //Theodor
-            
-        }
-
-        public static void HandleTransferTo(PrivateCustomer SenderCustomer, Bank bank) 
+        public static void HandleShowAccounts(PrivateCustomer customer, Bank bank)
         {
-            Console.WriteLine("--- Transfer to another customer ---");
-            while(true) { 
+            bank.AccountManagement.ShowAccounts(customer);
+        }
+
+        public static void HandleTransferOwn(PrivateCustomer customer, Bank bank) {
+            //Theodor
+
+        }
+
+        public static void HandleTransferTo(PrivateCustomer SenderCustomer, Bank bank)
+        {
+            Account FromAccount;
+            User ReceivingCustomer;
+            Console.WriteLine("--- Överföring till annan kund ---");
+            while (true) {
+
+                // --- Choose the user that you want to transfer money to. ---
+
                 Console.WriteLine("Skriv in användarnamnet på kunden du vill skicka pengar till!");
                 Console.Write("Användarnamn: ");
                 string Username = Console.ReadLine();
-                User ReceivingCustomer = bank.UserManagement.FindUser(Username);
-                if(ReceivingCustomer == null)
+                ReceivingCustomer = bank.UserManagement.FindUser(Username);
+                if (ReceivingCustomer == null)
                 {
                     Console.WriteLine("Användare hittades inte");
                 }
-                else 
+                else if (ReceivingCustomer.GetType() == typeof(Admin))
                 {
-                    break;       
+                    Console.WriteLine("Kan bara skicka pengar till kunder");
                 }
-            }
-            List<Account> SendersAccounts = User.GetAccounts(SenderCustomer);
-            List<Account> ReceiversAccounts = User.GetAccounts(SenderCustomer);
-            while(true) { 
-                User.ShowAccounts(SenderCustomer);
-                int AccountChoice = Helper_Methods.ReadInt("Vilket konto vill du skicka pengarna från?", 1, SendersAccounts.Count());
-                Console.WriteLine("Hur mycket vill du skicka?");
-                int amount = Helper_Methods.ReadInt("Antal: ");
-                if (SendersAccounts[AccountChoice].Balance < amount)             
+                else if (ReceivingCustomer == SenderCustomer)
                 {
-                    Console.WriteLine("Du har inte tillräckligt med pengar på detta konto!");
+                    Console.WriteLine("Du kan inte skicka till dig själv");
                 }
-                else 
+                else
                 {
-                    SendersAccounts[AccountChoice].Withdraw(amount);
-                    ReceiversAccounts[0].Deposit(amount);
                     break;
                 }
             }
 
+            // --- Choose what account you want to send money from. ---
+
+            Console.WriteLine();
+            FromAccount = bank.AccountManagement.ChooseAnAccount(SenderCustomer, "Vilket konto vill du skicka pengar från?");
+            Console.WriteLine();
+            if (FromAccount == null)
+            {
+                return;
+            }
+            List<Account> ReceiverAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)ReceivingCustomer);
+
+            // --- Choose what account you want to transfer money to. ---
+
+            Console.WriteLine($"Vilket av {ReceivingCustomer.Username}s konton skall ta emot pengarna");
+            for (int i = 0; i < ReceiverAccounts.Count; i++)
+            {
+                Console.WriteLine($"{i+1}. {ReceiverAccounts[i].Name}");
+            }
+            int ReceiverAccountChoice = Helper_Methods.ReadInt($"Välj (1-{ReceiverAccounts.Count()}): ", 1, ReceiverAccounts.Count());
+            Account ToAccount = ReceiverAccounts[ReceiverAccountChoice - 1];
+
+            // --- How much do they want to send ---
+
+            Console.WriteLine();
+            Console.WriteLine("Hur mycket vill du skicka?");
+            decimal amount = Helper_Methods.ReadDecimal("Summa: ");
+            if (amount == 0)
+            {
+                Console.WriteLine("Du kan inte skicka 0");
+                return;
+            }
+            else if (amount < 0)
+            {
+                Console.WriteLine("Du kan inte skicka negativa värden");
+                return;
+            }
+            else if (amount > FromAccount.Balance)
+            {
+                Console.WriteLine("Du har inte tillräckligt med pengar på konton för att göra den här överföringen!");
+                return;
+            }
+
+            // Pincode check
+
+            Console.WriteLine();
+            if (!Helper_Methods.CheckPincode(SenderCustomer))
+            {
+                return;
+            }
+            Console.WriteLine();
+
+            //Convert the amount into the receivers currency and then withdraw and deposit
+            decimal convertedAmount = bank.CurrencyManagment.Convert(amount, FromAccount.Currency, ToAccount.Currency);
+            FromAccount.Balance = FromAccount.Balance - convertedAmount; // Replace with Withdraw method when done.
+            ToAccount.Balance = ToAccount.Balance + convertedAmount; // Replace with deposit method when done
+            Console.WriteLine($"Överföring slutförd. Nytt slado på ditt {FromAccount.Name} - {FromAccount.Balance:N2}");
+
+        }
+
 
             //Theodor
-        }
 
         public static void HandleDeposit(PrivateCustomer customer) { 
           //Felix
@@ -222,7 +282,7 @@ namespace Byte_Squad_Bank.Modules
             Console.WriteLine("3. SystemOwner");
             Console.Write("Välj roll: ");
 
-            string? choice = Console.ReadLine();
+            string? choice =  Console.ReadLine();
             string role = "";
 
             if (choice == "1")
