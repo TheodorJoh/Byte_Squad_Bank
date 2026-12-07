@@ -38,11 +38,13 @@ namespace Byte_Squad_Bank.Modules
             //Convert the currency with the help of CurrencyManagement.Convert(amount, fromAccount.Currency, toAccount.Currency)
         }
 
+        //Method that is used to get a users list of accounts.
         public List<Account> GetAccountsList(PrivateCustomer customer)
         {
             return userAccounts[customer.UserID];
         }
 
+        //Method that shows all the accounts of a user.
         public void ShowAccounts(PrivateCustomer customer)
         {
             List<Account> CustomerAccounts = GetAccountsList(customer);
@@ -59,6 +61,7 @@ namespace Byte_Squad_Bank.Modules
             }
         }
 
+        //Method that is used to choose an account
         public Account ChooseAnAccount(PrivateCustomer customerSender, string AskedFor)
         {
             List<Account> SenderAccounts = GetAccountsList(customerSender);
@@ -74,6 +77,7 @@ namespace Byte_Squad_Bank.Modules
             return SenderAccounts[AccountChoice-1]; // -1 because the index of the list starts at 0 and the counter starts at 1.
         }
 
+        //Method that is used to add a users userID to the UserAccounts dictionary if they do not already have one.
         public void AddUserToAccountsList(int userID)
         {
             if(!userAccounts.ContainsKey(userID)) 

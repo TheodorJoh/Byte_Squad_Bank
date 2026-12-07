@@ -69,6 +69,7 @@ namespace Byte_Squad_Bank.Modules
             users.Add(user);
             nextUserID++;
 
+            //Automatically add a created user to the userAccounts dictionary and create a new account.
             if (user.GetType() == typeof(PrivateCustomer))
             {
                 accountManagement.AddUserToAccountsList(user.UserID);
