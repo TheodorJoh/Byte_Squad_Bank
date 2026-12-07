@@ -52,29 +52,28 @@ namespace Byte_Squad_Bank.Modules
                         HandleShowAccounts(customer, bank);
                         break;
                     case 2:
-                        //TransferToAccount
+                        //HandleTransferToAccount
                         break;
                     case 3:
                         HandleTransferTo(customer, bank);
                         break;
                     case 4:
-                        //DepositMoney()
+                        //HandleDepositMoney()
                         break;
                     case 5:
-                        //WithdrawMoney()
+                        //HandleWithdrawMoney()
                         break;
                     case 6:
-                        //CreateAccunt()
+                        //HandleCreateAccunt()
                         break;
                     case 7:
-                        //TakeLoan()
+                        //HandleTakeLoan()
                         break;
                     case 8:
-                        //ShowTransactions()
+                        //HandleShowTransactions()
                         break;
                     case 9:
                         // Case 9 logs the user out, resetting them back into the login loop.
-                        //Logout()
                         return;
                     default:
                         break;
