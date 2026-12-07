@@ -146,7 +146,7 @@ namespace Byte_Squad_Bank.Modules
         }
 
         public static void HandleTransferOwn(PrivateCustomer customer, Bank bank) {
-            //Theodor
+            //Felix
 
         }
 
