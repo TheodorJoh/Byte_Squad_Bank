@@ -12,8 +12,6 @@ namespace Byte_Squad_Bank.Modules
         {
 
         }
-        // här skapar jag en lista som sparar kundens bankkonton.
-        public List<Account> Accounts { get; set; } = new List<Account>();
 
         // sparar kundens skuld när kunden tar lån
         public decimal TotalDebt { get; set; }
