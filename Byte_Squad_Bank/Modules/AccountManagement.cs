@@ -17,6 +17,31 @@ namespace Byte_Squad_Bank.Modules
 
         }
 
+        public List<Account> AccountList = new List<Account>();
+        private Dictionary<int, List<Account>> UserAccounts = new Dictionary<int, List<Account>>();
+        
+        
+        public void AddCheckingAccount(PrivateCustomer customer, string name, Currency currency)
+        {
+            CheckingsAccount NewAccount = new CheckingsAccount(name, currency, 0);
+            UserAccounts[customer.UserID].Add(NewAccount);
+        }
+
+
+        public void creatNewAccount(Account konto)
+        {
+            AccountList.Add(konto);
+        }
+
+        public void ShowAccount()
+        {
+            Console.WriteLine("------ konton ------");
+            foreach (Account Item in AccountList)
+            {
+                Console.WriteLine($"{Item.Name} : {Item.Currency} : {Item.Balance}");
+            }
+        }
+
         public void AddCheckingAccount(PrivateCustomer customer, string name, Currency currency)
         {
             // Create a new account

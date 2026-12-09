@@ -8,9 +8,6 @@ namespace Byte_Squad_Bank
         {
             //Run App = new Run();
             //App.run();
-            KontoAnvändnig test = new KontoAnvändnig();
-
-            test.AnvänderKonton();
 
         }
     }

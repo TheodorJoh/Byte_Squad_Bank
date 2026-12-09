@@ -56,6 +56,19 @@ namespace Byte_Squad_Bank.Modules
                         break;
                     case 4:
                         //DepositMoney()
+
+                        Menu MenuChoise = new Menu();
+
+                        Console.WriteLine("Till vilket konto vill du ge pengr till?");
+
+                        int val = MenuChoise.IntDoNotCrash();
+
+                        Console.WriteLine("Hur myckte vill du sätta in?");
+                        decimal TaUt = MenuChoise.DecimalDoNotCrash();
+
+                       
+
+
                         break;
                     case 5:
                         //WithdrawMoney()
@@ -211,5 +224,33 @@ namespace Byte_Squad_Bank.Modules
         private static void HandleUpdateRates(Admin admin, Bank bank) { 
             //Theodor
         }
+
+
+        public int IntDoNotCrash()
+        {
+
+            string Input = Console.ReadLine();
+
+            bool Nummber;
+            int NewInt;
+            Nummber = int.TryParse(Input, out NewInt);
+
+            return NewInt;
+
+        }
+
+        public decimal DecimalDoNotCrash()
+        {
+
+            string Input = Console.ReadLine();
+
+            bool Nummber;
+            decimal NewDecimal;
+            Nummber = decimal.TryParse(Input, out NewDecimal);
+
+            return NewDecimal;
+
+        }
+
     }
 }
