@@ -15,13 +15,13 @@ namespace Byte_Squad_Bank.Modules
         public Bank(string Bankname)
         {
             BankName = Bankname;
-
-            UserManagement = new UserManagement();
             CurrencyManagment = new CurrencyManagment();
-            AccountManagement = new AccountManagement(UserManagement, CurrencyManagment);
+            AccountManagement = new AccountManagement(CurrencyManagment);
+            UserManagement = new UserManagement(AccountManagement);
 
             UserManagement.CreateUser("Anas", "1234", "Admin");
-            UserManagement.CreateUser("Anas", "1234", "Customer");
+            UserManagement.CreateUser("Theodor", "1234", "Customer");
+            UserManagement.CreateUser("Felix", "1234", "Customer");
         }
     }
 }

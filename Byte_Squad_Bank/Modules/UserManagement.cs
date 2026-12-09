@@ -8,13 +8,20 @@ namespace Byte_Squad_Bank.Modules
     {
         private List<User> users = new List<User>();
 
+        private AccountManagement accountManagement;
+
         private int nextUserID = 1;
+
+        public UserManagement(AccountManagement accountManagement)
+        {
+            this.accountManagement = accountManagement;
+        }
 
         public bool CheckLogin(string username, string pincode, out User? user)
         {
             foreach (User LoopUser in users)
             {
-                if (LoopUser.Username == username && LoopUser.Pincode == pincode)
+                if (LoopUser.Username.ToLower() == username.ToLower() && LoopUser.Pincode == pincode)
                 {
                     user = LoopUser;
                     return true;
@@ -25,7 +32,7 @@ namespace Byte_Squad_Bank.Modules
         }
         public User? CreateUser(string username, string pincode, string role)
         {
-            if (string.IsNullOrWhiteSpace(username))
+            if (string.IsNullOrWhiteSpace(username) || !Helper_Methods.NoSpacesAndNull(pincode) || pincode.Length != 4 )
             {
                 return null;
             }
@@ -62,6 +69,12 @@ namespace Byte_Squad_Bank.Modules
             users.Add(user);
             nextUserID++;
 
+            if (user.GetType() == typeof(PrivateCustomer))
+            {
+                accountManagement.AddUserToAccountsList(user.UserID);
+                accountManagement.AddCheckingAccount((PrivateCustomer)user, "PrivatKonto", Currency.SEK);
+            }
+
             return user;
         }
 
@@ -76,7 +89,17 @@ namespace Byte_Squad_Bank.Modules
                     $"ID: {user.UserID} | Namn: {user.Username} | Roll: {user.GetType().Name}");
             }
         }
-
+        public User? FindUser(string username)
+        {
+            foreach (User Customer in users)
+            {
+                if (Customer.Username.ToLower() == username.ToLower())
+                {
+                    return Customer;
+                }
+            }
+            return null;
+        }
         // ändrar användarnamnet för en användare
         public bool ChangeUsername(int userID, string newUsername)
         {
@@ -110,5 +133,7 @@ namespace Byte_Squad_Bank.Modules
 
             return false;
         }
+
+
     }
 }
