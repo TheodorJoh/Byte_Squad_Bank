@@ -27,6 +27,8 @@ namespace Byte_Squad_Bank.Modules
 
         public void AddSavingsAccount(PrivateCustomer customer, string name, Currency currency, decimal interest)
         {
+            CheckingsAccount NewAccount = new CheckingsAccount(name, currency, 100); //Change balance back to 0 after testing is done // Theodor
+            userAccounts[customer.UserID].Add(NewAccount);
             // Creat a new savingsaccount
             //Add new savingaccount to the customers list of accounts
         }

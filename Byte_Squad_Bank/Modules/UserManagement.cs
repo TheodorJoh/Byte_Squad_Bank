@@ -10,11 +10,14 @@ namespace Byte_Squad_Bank.Modules
 
         private AccountManagement accountManagement;
 
+        private TransactionManagement transactionManagement;
+
         private int nextUserID = 1;
 
-        public UserManagement(AccountManagement accountManagement)
+        public UserManagement(AccountManagement accountManagement, TransactionManagement transactionManagement)
         {
             this.accountManagement = accountManagement;
+            this.transactionManagement = transactionManagement;
         }
 
         public bool CheckLogin(string username, string pincode, out User? user)
@@ -71,6 +74,7 @@ namespace Byte_Squad_Bank.Modules
 
             if (user.GetType() == typeof(PrivateCustomer))
             {
+                transactionManagement.AddUserToTransactionList(user.UserID);
                 accountManagement.AddUserToAccountsList(user.UserID);
                 accountManagement.AddCheckingAccount((PrivateCustomer)user, "PrivatKonto", Currency.SEK);
             }

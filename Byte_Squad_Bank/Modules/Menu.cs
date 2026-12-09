@@ -61,7 +61,7 @@ namespace Byte_Squad_Bank.Modules
                         //DepositMoney()
                         break;
                     case 5:
-                        //WithdrawMoney()
+                        HandleWithdraw(customer, bank);
                         break;
                     case 6:
                         //CreateAccunt()
@@ -147,7 +147,7 @@ namespace Byte_Squad_Bank.Modules
         }
 
         public static void HandleTransferOwn(PrivateCustomer customer, Bank bank) {
-            //Theodor
+            //Felix
 
         }
 
@@ -233,6 +233,7 @@ namespace Byte_Squad_Bank.Modules
             }
             Console.WriteLine();
 
+
             //Convert the amount into the receivers currency and then withdraw and deposit
             decimal convertedAmount = bank.CurrencyManagment.Convert(amount, FromAccount.Currency, ToAccount.Currency);
             FromAccount.Balance = FromAccount.Balance - convertedAmount; // Replace with Withdraw method when done.
@@ -248,12 +249,26 @@ namespace Byte_Squad_Bank.Modules
           //Felix
         }
 
-        public static void HandleWithdraw(PrivateCustomer customer) { 
+        public static void HandleWithdraw(PrivateCustomer customer, Bank bank) {
+            List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
+            Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ta ut pengar ifrån");
+            Console.WriteLine("Hur mycket vill du ta ut?");
+            decimal amount = Helper_Methods.ReadDecimal("Summa: ");
+            ChosenAccount.Withdraw(amount);
+
             //Felix
+            //Visa konton
+            //Välj
+            //Hur mycket
         }
 
         public static void HandleAddAccount(PrivateCustomer customer, Bank bank) { 
             //Felix
+            //Vilket konto vill du skapa
+            //1. PrivatoKonto
+            //2. Sparkonto
+            //Vilket namn vill du ha på kontot
+            //Vilken valuta ska kontot ha
         }
 
         public static void HandleTakeLoan(PrivateCustomer customer, Bank bank) { 

@@ -19,12 +19,12 @@ namespace Byte_Squad_Bank.Modules
 
         public void Deposit(decimal amount)
         {
-
+            Balance = Balance - amount;
         }
 
         public void Withdraw(decimal amount) 
-        { 
-        
+        {
+            Balance = Balance - amount;
         }
     }
 }

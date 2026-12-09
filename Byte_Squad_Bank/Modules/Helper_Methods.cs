@@ -6,7 +6,7 @@ using System.Text;
 namespace Byte_Squad_Bank.Modules
 {
     public class Helper_Methods
-    {
+    { 
         public static int ReadInt(string AskedFor, int Min, int Max)
         {
             int Input;

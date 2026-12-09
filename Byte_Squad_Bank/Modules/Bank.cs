@@ -10,6 +10,8 @@ namespace Byte_Squad_Bank.Modules
         public CurrencyManagment CurrencyManagment { get; set; }
         public AccountManagement AccountManagement { get; set; }
 
+        public TransactionManagement TransactionManagement { get; set; }
+
 
         public string BankName { get; set; }
         public Bank(string Bankname)
@@ -17,7 +19,7 @@ namespace Byte_Squad_Bank.Modules
             BankName = Bankname;
             CurrencyManagment = new CurrencyManagment();
             AccountManagement = new AccountManagement(CurrencyManagment);
-            UserManagement = new UserManagement(AccountManagement);
+            UserManagement = new UserManagement(AccountManagement, TransactionManagement);
 
             UserManagement.CreateUser("Anas", "1234", "Admin");
             UserManagement.CreateUser("Theodor", "1234", "Customer");
