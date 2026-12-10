@@ -18,6 +18,7 @@ namespace Byte_Squad_Bank.Modules
         {
             BankName = Bankname;
             CurrencyManagment = new CurrencyManagment();
+            TransactionManagement = new TransactionManagement(CurrencyManagment);
             AccountManagement = new AccountManagement(CurrencyManagment);
             UserManagement = new UserManagement(AccountManagement, TransactionManagement);
 
