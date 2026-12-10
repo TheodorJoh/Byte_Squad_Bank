@@ -6,13 +6,15 @@ namespace Byte_Squad_Bank.Modules
 {
     public class TransactionManagement
     {
-        public int NextTransactionID;
+        private int NextTransactionID = 1;
+
+        private CurrencyManagment currencyManagment;
 
         public Dictionary<int, List<Transaction>> CompletedTransactions = new Dictionary<int, List<Transaction>>();
         public Queue<Transaction> PendingTransactions = new Queue<Transaction>();
-        public TransactionManagement()
+        public TransactionManagement(CurrencyManagment currencyManagment)
         {
-
+            this.currencyManagment = currencyManagment;
         }
 
         public void AddUserToTransactionList(int userID)
@@ -39,6 +41,14 @@ namespace Byte_Squad_Bank.Modules
                 }
             }
             return PendingTransactions;
+        }
+
+        public void CreateTransfer(PrivateCustomer sender, PrivateCustomer receiver, Account from, Account to, decimal amount)
+        {
+            DateTime currentTime = DateTime.Now;
+            Transaction transaction = new Transaction(NextTransactionID++, sender, receiver, from, to, amount, currentTime);
+            
+            PendingTransactions.Enqueue(transaction);
         }
 
         public void ShowTransactions(PrivateCustomer customer) 
