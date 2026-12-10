@@ -22,6 +22,10 @@ namespace Byte_Squad_Bank.Modules
 
         public bool CheckLogin(string username, string pincode, out User? user)
         {
+            user = null;
+            if (!Helper_Methods.NoSpacesAndNull(username) || !Helper_Methods.NoSpacesAndNull(pincode)) {
+                return false;
+            }
             foreach (User LoopUser in users)
             {
                 if (LoopUser.Username.ToLower() == username.ToLower() && LoopUser.Pincode == pincode)
@@ -30,7 +34,6 @@ namespace Byte_Squad_Bank.Modules
                     return true;
                 }
             }
-            user = null;
             return false;
         }
         public User? CreateUser(string username, string pincode, string role)
@@ -46,7 +49,7 @@ namespace Byte_Squad_Bank.Modules
             foreach (User existingUser in users)
             {
                 if (existingUser.Username.Equals(username,
-                    StringComparison.OrdinalIgnoreCase))
+                    StringComparison.OrdinalIgnoreCase) || existingUser.Pincode == pincode)
                 {
                     return null;
                 }

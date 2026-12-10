@@ -304,8 +304,6 @@ namespace Byte_Squad_Bank.Modules
                 role = "Customer";
             else if (choice == "2")
                 role = "Admin";
-            else if (choice == "3")
-                role = "SystemOwner";
 
             User? user = bank.UserManagement.CreateUser(username, pincode, role);
 

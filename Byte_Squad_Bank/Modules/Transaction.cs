@@ -19,7 +19,7 @@ namespace Byte_Squad_Bank.Modules
 
         public bool CompletedTransaction;
 
-        public Transaction(int transactionID, PrivateCustomer sender, PrivateCustomer receiver, Account from, Account to, decimal amount, DateTime DateSent)
+        public Transaction(int transactionID, PrivateCustomer sender, PrivateCustomer receiver, Account from, Account to, decimal amount)
         {
             transactionID = TransactionID;
             SenderID = sender.UserID;
