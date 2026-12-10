@@ -124,7 +124,7 @@ namespace Byte_Squad_Bank.Modules
                         HandleCreateUser(bank);
                         break;
                     case 2:
-                        //UpdateRates()
+                        HandleUpdateRates(admin,bank);
                         break;
                     case 3:
                         HandleShowUsers(bank);
@@ -305,7 +305,21 @@ namespace Byte_Squad_Bank.Modules
         }
 
         private static void HandleUpdateRates(Admin admin, Bank bank) { 
-            //Theodor
+            if(bank.CurrencyManagment.UpdateRates())
+            {
+                Console.WriteLine("--- Updated Exchange Rates to SEK ---");
+                Console.WriteLine($"SEK - {bank.CurrencyManagment.RatesToSEK[Currency.SEK.Code]}");
+                Console.WriteLine($"EURO - {bank.CurrencyManagment.RatesToSEK[Currency.EUR.Code]}");
+                Console.WriteLine($"USD - {bank.CurrencyManagment.RatesToSEK[Currency.USD.Code]}");
+            }
+            else
+            {
+                Console.WriteLine("Updating exchange rates through the API failed");
+                Console.WriteLine("Manually input the new exchange rates");
+                Console.WriteLine();
+                bank.CurrencyManagment.UpdateRate(admin, Currency.EUR, Helper_Methods.ReadDecimal("Input the new exchange rate for EUR TO SEK: "));
+                bank.CurrencyManagment.UpdateRate(admin, Currency.USD, Helper_Methods.ReadDecimal("Input the new exchange rate for USD TO SEK: "));
+            }
         }
     }
 }
