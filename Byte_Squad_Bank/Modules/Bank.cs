@@ -22,8 +22,8 @@ namespace Byte_Squad_Bank.Modules
             AccountManagement = new AccountManagement(CurrencyManagment);
             UserManagement = new UserManagement(AccountManagement, TransactionManagement);
 
-            UserManagement.CreateUser("Anas", "1234", "Admin");
-            UserManagement.CreateUser("Theodor", "1234", "Customer");
+            UserManagement.CreateUser("Anas", "2000", "Admin");
+            UserManagement.CreateUser("Theodor", "2003", "Customer");
             UserManagement.CreateUser("Felix", "1234", "Customer");
         }
     }

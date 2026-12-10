@@ -46,7 +46,7 @@ namespace Byte_Squad_Bank.Modules
             foreach (User existingUser in users)
             {
                 if (existingUser.Username.Equals(username,
-                    StringComparison.OrdinalIgnoreCase))
+                    StringComparison.OrdinalIgnoreCase) || existingUser.Pincode == pincode)
                 {
                     return null;
                 }
