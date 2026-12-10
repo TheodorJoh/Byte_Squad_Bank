@@ -32,21 +32,20 @@ namespace Byte_Squad_Bank.Modules
 
         public List<Transaction> GetPendingTransactionsList(PrivateCustomer customer)
         {
-            List<Transaction> PendingTransactions = new List<Transaction>();
+            List<Transaction> UserPendingTransactions = new List<Transaction>();
             foreach(Transaction transaction in PendingTransactions)
             {
                 if(transaction.SenderID == customer.UserID || transaction.ReceiverID == customer.UserID)
                 {
-                    PendingTransactions.Add(transaction);
+                    UserPendingTransactions.Add(transaction);
                 }
             }
-            return PendingTransactions;
+            return UserPendingTransactions;
         }
 
         public void CreateTransfer(PrivateCustomer sender, PrivateCustomer receiver, Account from, Account to, decimal amount)
         {
-            DateTime currentTime = DateTime.Now;
-            Transaction transaction = new Transaction(NextTransactionID++, sender, receiver, from, to, amount, currentTime);
+            Transaction transaction = new Transaction(NextTransactionID++, sender, receiver, from, to, amount);
             
             PendingTransactions.Enqueue(transaction);
         }
