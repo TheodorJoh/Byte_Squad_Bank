@@ -9,7 +9,6 @@ namespace Byte_Squad_Bank.Modules
         public UserManagement UserManagement { get; set; }
         public CurrencyManagment CurrencyManagment { get; set; }
         public AccountManagement AccountManagement { get; set; }
-
         public TransactionManagement TransactionManagement { get; set; }
 
 

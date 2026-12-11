@@ -18,6 +18,7 @@ namespace Byte_Squad_Bank.Modules
             while (true)
             {
                 Console.Clear();
+                bank.TransactionManagement.CheckTransactionsTimer();
                 Console.WriteLine("1. Visa konton och saldon");
                 Console.WriteLine("2. Gör en överföring mellan konton");
                 Console.WriteLine("3. Gör en överföring till annan kund");
@@ -27,22 +28,7 @@ namespace Byte_Squad_Bank.Modules
                 Console.WriteLine("7. Ta ett lån");
                 Console.WriteLine("8. Visa transaktioner");
                 Console.WriteLine("9. Logga ut");
-                while (true)
-                {
-                    Console.Write("Välj (1-9): ");
-                    try
-                    {
-                        menuChoice = Int32.Parse(Console.ReadLine());
-                        if (menuChoice < 1 || menuChoice > 9)
-                        {
-                            throw new ArgumentOutOfRangeException();
-                        }
-                        break;
-                    }
-                    catch (FormatException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer!"); }
-                    catch (ArgumentOutOfRangeException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer mellan 1-9"); }
-                    catch (OverflowException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer mellan 1-9"); }
-                }
+                menuChoice = Helper_Methods.ReadInt("Välj (1-9): ", 1, 9);
                 Console.WriteLine("");
                 //Calls the method that matches the users choice.
                 Console.Clear();
@@ -70,7 +56,7 @@ namespace Byte_Squad_Bank.Modules
                         //TakeLoan()
                         break;
                     case 8:
-                        //ShowTransactions()
+                        HandleShowTransactions(customer, bank);
                         break;
                     case 9:
                         // Case 9 logs the user out, resetting them back into the login loop.
@@ -85,7 +71,7 @@ namespace Byte_Squad_Bank.Modules
                     return;
                 }
             }
-        }
+            }
 
         public static void ShowAdminMenu(Admin admin, Bank bank)
         {
@@ -95,47 +81,40 @@ namespace Byte_Squad_Bank.Modules
             while (true)
             {
                 Console.Clear();
+                bank.TransactionManagement.CheckTransactionsTimer();
                 Console.WriteLine("1. Skapa ny användare");
                 Console.WriteLine("2. Uppdatera växelkursen");
                 Console.WriteLine("3. Visa alla användare");
+                Console.WriteLine("4. Visa en användares transaktioner");
                 Console.WriteLine("4. Logga ut");
                 while (true)
                 {
-                    Console.Write("Välj (1-4): ");
-                    try
+                    menuChoice = Helper_Methods.ReadInt("Välj (1-5): ", 1, 5);
+                    Console.WriteLine("");
+                    //Calls the method that matches the users choice.
+                    Console.Clear();
+                    switch (menuChoice)
                     {
-                        menuChoice = Int32.Parse(Console.ReadLine());
-                        if (menuChoice < 1 || menuChoice > 4)
-                        {
-                            throw new ArgumentOutOfRangeException();
-                        }
-                        break;
+                        case 1:
+                            HandleCreateUser(bank);
+                            break;
+                        case 2:
+                            //UpdateRates()
+                            break;
+                        case 3:
+                            HandleShowUsers(bank);
+                            break;
+                        case 4:
+                            HandleShowUserTranscations(bank);
+                            break;
+                        case 5:
+                            //Logout()
+                            return;
+                        default:
+                            break;
                     }
-                    catch (FormatException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer!"); }
-                    catch (ArgumentOutOfRangeException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer mellan 1-4"); }
-                    catch (OverflowException) { Console.WriteLine("Ogiltigt val, var snäll och skriv in ett nummer mellan 1-4"); }
+                    Helper_Methods.WaitForEnter();
                 }
-                Console.WriteLine("");
-                //Calls the method that matches the users choice.
-                Console.Clear();
-                switch (menuChoice)
-                {
-                    case 1:
-                        HandleCreateUser(bank);
-                        break;
-                    case 2:
-                        //UpdateRates()
-                        break;
-                    case 3:
-                        HandleShowUsers(bank);
-                        break;
-                    case 4:
-                        //Logout()
-                        return;
-                    default:
-                        break;
-                }
-                Helper_Methods.WaitForEnter();
             }
         }
 
@@ -234,11 +213,7 @@ namespace Byte_Squad_Bank.Modules
             Console.WriteLine();
 
 
-            //Convert the amount into the receivers currency and then withdraw and deposit
-            decimal convertedAmount = bank.CurrencyManagment.Convert(amount, FromAccount.Currency, ToAccount.Currency);
-            FromAccount.Balance = FromAccount.Balance - convertedAmount; // Replace with Withdraw method when done.
-            ToAccount.Balance = ToAccount.Balance + convertedAmount; // Replace with deposit method when done
-            Console.WriteLine($"Överföring slutförd. Nytt slado på ditt {FromAccount.Name} - {FromAccount.Balance:N2}");
+            bank.TransactionManagement.CreateTransfer(SenderCustomer, (PrivateCustomer)ReceivingCustomer, FromAccount, ToAccount, amount);
 
         }
 
@@ -275,8 +250,8 @@ namespace Byte_Squad_Bank.Modules
             //Albion
         }
 
-        public static void HandleShowTransactions(PrivateCustomer customer) { 
-            //Theodor
+        public static void HandleShowTransactions(PrivateCustomer customer, Bank bank) { 
+            bank.TransactionManagement.ShowTransactions(customer);
         }
 
         // --------------------------------------  Admin Handlers ------------------------------------------------------
@@ -319,6 +294,39 @@ namespace Byte_Squad_Bank.Modules
 
         private static void HandleUpdateRates(Admin admin, Bank bank) { 
             //Theodor
+        }
+
+        public static void HandleShowUserTranscations(Bank bank)
+        {
+            List<User> users = bank.UserManagement.GetUsers();
+
+            List<PrivateCustomer> customers = new List<PrivateCustomer>();
+
+            foreach(User user in users)
+            {
+                if(user.GetType() == typeof(PrivateCustomer))
+                {
+                    customers.Add((PrivateCustomer)user);
+                }
+            }
+
+            if(customers.Count > 0)
+            {
+                Console.WriteLine("Det finns inga kunder i systmet.");
+            }
+            Console.WriteLine("--- Välj en kund ---");
+            for(int i = 0;i < customers.Count;i++)
+            {
+                Console.WriteLine($"{i + 1}. {customers[i].Username}");
+            }
+
+            int choice = Helper_Methods.ReadInt($"Välj (1-{customers.Count}): ", 1, customers.Count);
+
+            PrivateCustomer chosenCustomer = customers[choice - 1];
+
+            Console.WriteLine();
+
+            bank.TransactionManagement.ShowTransactions(chosenCustomer);
         }
     }
 }

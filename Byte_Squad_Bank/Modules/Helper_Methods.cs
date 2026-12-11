@@ -128,7 +128,7 @@ namespace Byte_Squad_Bank.Modules
                 user.AddFailedPinAttempt();
                 if(user.LockedOut)
                 {
-                    Console.WriteLine("Du har använt dina tre försök och du utloggas nu!");
+                    Console.WriteLine("Du har använt dina tre försök och är nu utelåst i 3 minuter!");
                     return false;
                 }
                 Console.WriteLine("Fel pinkod, försök igen!");
