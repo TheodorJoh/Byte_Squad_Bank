@@ -23,7 +23,7 @@ namespace Byte_Squad_Bank.Modules
             {Currency.EUR.Code, 11m},
         };
 
-        //This method is used to convert one currency to another.
+        //The Convert() method is used to convert one currency to another.
         //Parameters:
         // Amount is a decimal that stands for the amount that needs to be converted.
         // fromCurrency is a currency that stands for the currency that you want to convert from.
@@ -36,7 +36,7 @@ namespace Byte_Squad_Bank.Modules
             return Math.Round(result, 2);
         }
 
-        //This method is used to update the exchange rate of a currency.
+        //The UpdateRate() method is used to update the exchange rate of a currency.
         //Parameters:
         // currency stands for the currency that you want to change the rate of.
         // Rate stands for the exchange rate that you want to change to.
@@ -46,7 +46,7 @@ namespace Byte_Squad_Bank.Modules
         {
             RatesToSEK[currency.Code] = Rate;
         }
-        //This method is used to update the exchanges rates automatically through an API
+        //The UpdateRates() method is used to update the exchanges rates automatically through an API
         //No parameters
         //Returns:
         //The method returns true if fetching information from the API was a success otherwise it returns false.

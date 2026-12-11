@@ -18,6 +18,12 @@ namespace Byte_Squad_Bank.Modules
     //HandleShowUsersTransactions()
     public class AdminMenu
     {
+        //The ShowAdminMenu() method is used to print the admin menu.
+        //Parameters:
+        // admin stands for the admin who you are showing the menu for and will be used by other methods later.
+        // bank stands for the bank object which basically holds all the objects through its dependencies.
+        // Returns:
+        // void
         public static void ShowAdminMenu(Admin admin, Bank bank)
         {
             int menuChoice;
@@ -31,7 +37,7 @@ namespace Byte_Squad_Bank.Modules
                 Console.WriteLine("2. Uppdatera växelkursen");
                 Console.WriteLine("3. Visa alla användare");
                 Console.WriteLine("4. Visa en användares transaktioner");
-                Console.WriteLine("4. Logga ut");
+                Console.WriteLine("5. Logga ut");
                 menuChoice = Helper_Methods.ReadInt("Välj (1-5): ", 1, 5);
                 Console.WriteLine("");
                 //Calls the method that matches the users choice.
@@ -59,10 +65,21 @@ namespace Byte_Squad_Bank.Modules
                 Helper_Methods.WaitForEnter();
             }
         }
+        //The HandleShowUsers() method is used to print a list of all the users.
+        //Parameters:
+        // bank stands for the bank object which is used here for the UserManagement dependency.
+        // Returns:
+        // void
         private static void HandleShowUsers(Bank bank)
         {
             bank.UserManagement.ShowUsers();
         }
+
+        //The HandleCreateUser() method is used for the admin to create new users.
+        //Parameters:
+        // bank stands for the bank object which is used here for the UserManagement dependency.
+        // Returns:
+        // void
         private static void HandleCreateUser(Bank bank)
         {
             Console.Write("Användarnamn: ");
@@ -92,11 +109,21 @@ namespace Byte_Squad_Bank.Modules
                 Console.WriteLine("Kunde inte skapa användaren.");
         }
 
+        //The HandleChangeUsername() method is used for the admin to change a users username.
+        //Parameters:
+        // bank stands for the bank object which is used here for the UserManagement dependency.
+        // Returns:
+        // void
         private static void HandleChangeUsername(Bank bank)
         {
             //Albion
         }
 
+        //The HandleUpdateRates() method is for updating the exchange rates auotmatically through an API or if that fails manually.
+        //Parameters:
+        // bank stands for the bank object which is used here for the CurrencyManagement and the AccountManamgement dependency.
+        // Returns:
+        // void
         private static void HandleUpdateRates(Bank bank)
         {
             if (bank.CurrencyManagment.UpdateRates())
@@ -116,6 +143,11 @@ namespace Byte_Squad_Bank.Modules
             }
         }
 
+        //The HandleShowTransactions() method is used for the admin to show a specific users transactions.
+        //Parameters:
+        // bank stands for the bank object which is used here for the UserManagement and TransactionManagement dependency.
+        // Returns:
+        // void
         public static void HandleShowUserTranscations(Bank bank)
         {
             List<User> users = bank.UserManagement.GetUsers();

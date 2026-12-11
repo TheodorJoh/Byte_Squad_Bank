@@ -25,7 +25,12 @@ namespace Byte_Squad_Bank.Modules
 
     public class CustomerMenu
     {
-
+        //The ShowCustomerMenu() method is used to print the customer menu
+        //Parameters:
+        // customer stands for the customer who you are showing the menu for and will be used by other methods later.
+        // bank stands for the bank object which basically holds all the objects through its dependencies.
+        // Returns:
+        // void
         public static void ShowCustomerMenu(PrivateCustomer customer, Bank bank)
         {
             int menuChoice;
@@ -90,10 +95,23 @@ namespace Byte_Squad_Bank.Modules
 
         // --------------------------------------- Customer Handlers ---------------------------------------------------
 
+        //The HandleShowAccounts method is used to print a list of all the accounts of a specific user.
+        //Parameters:
+        // customer stands for the customer whose accounts are to be shown to.
+        // bank stands for the bank object which is used because it holds all of the methods of AccountManagement through its dependency.
+        // Returns:
+        // void
         public static void HandleShowAccounts(PrivateCustomer customer, Bank bank)
         {
             bank.AccountManagement.ShowAccounts(customer);
         }
+
+        //The HandleTransferOwn() method is used to make a transfer between ones own accounts
+        //Parameters:
+        // customer stands for the customer who wants to make a transfer between their accounts.
+        // bank stands for the bank object which is used because it holds all of the methods of AccountManagement through its dependency.
+        // Returns:
+        // void
 
         public static void HandleTransferOwn(PrivateCustomer customer, Bank bank)
         {
@@ -101,6 +119,12 @@ namespace Byte_Squad_Bank.Modules
 
         }
 
+        //The HandleTransferTo() method is used to make a transfer between two customers
+        //Parameters:
+        // SenerCustomer stands for the customer who originally wanted to send a transfer to another customer.
+        // bank stands for the bank object which is used because it holds all of the methods of AccountManagement through its dependency.
+        // Returns:
+        // void
         public static void HandleTransferTo(PrivateCustomer SenderCustomer, Bank bank)
         {
             Account FromAccount;
@@ -190,13 +214,24 @@ namespace Byte_Squad_Bank.Modules
         }
 
 
-        //Theodor
 
-        public static void HandleDeposit(PrivateCustomer customer)
+        //The HandleDeposit() method is used to deposit a certain amount of money into one of a users accounts.
+        //Parameters:
+        // customer stands for the customer who wants to make a deposit.
+        // bank stands for the bank object which is used because it holds all of the methods of AccountManagement through its dependency.
+        // Returns:
+        // void
+        public static void HandleDeposit(PrivateCustomer customer, Bank bank)
         {
             //Felix
         }
 
+        //The HandleWithdraw() method is used to withdraw a certain amount of money from one of a users accounts.
+        //Parameters:
+        // customer stands for the customer who wants to make a withdraw.
+        // bank stands for the bank object which is used because it holds all of the methods of AccountManagement through its dependency.
+        // Returns:
+        // void
         public static void HandleWithdraw(PrivateCustomer customer, Bank bank)
         {
             List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
@@ -211,6 +246,12 @@ namespace Byte_Squad_Bank.Modules
             //Hur mycket
         }
 
+        //The HandleAddAccount() method is used to choose what kind of account a user wants to create and then add the account to the users list of accounts.
+        //Parameters:
+        // customer stands for the customer who wants to create an account.
+        // bank stands for the bank object which is used because it holds all of the methods of AccountManagement through its dependency.
+        // Returns:
+        // void
         public static void HandleAddAccount(PrivateCustomer customer, Bank bank)
         {
             //Felix
@@ -221,6 +262,12 @@ namespace Byte_Squad_Bank.Modules
             //Vilken valuta ska kontot ha
         }
 
+        //The HandleTakeLoan() method is used to take a loan for a user.
+        //Parameters:
+        // customer stands for the customer who wants to take a loan.
+        // bank stands for the bank object which is used because it holds all of the methods of AccountManagement through its dependency.
+        // Returns:
+        // void
         public static void HandleTakeLoan(PrivateCustomer customer, Bank bank)
         {
             //Albion
@@ -259,7 +306,12 @@ namespace Byte_Squad_Bank.Modules
             bank.LoanManagement.TakeLoan(customer, selectedAccount, amount);
         }
 
-
+        //The HandleShowTransactions() method is used show a user their complete transactions and their pending transactions.
+        //Parameters:
+        // customer stands for the customer who wants to see their transactions.
+        // bank stands for the bank object which is used because it holds all of the methods of AccountManagement through its dependency.
+        // Returns:
+        // void
         public static void HandleShowTransactions(PrivateCustomer customer, Bank bank)
         {
             bank.TransactionManagement.ShowTransactions(customer);

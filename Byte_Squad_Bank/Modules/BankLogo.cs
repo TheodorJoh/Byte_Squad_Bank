@@ -21,7 +21,7 @@ namespace Byte_Squad_Bank.Modules
      |  ||   ||   ||   |
      |__||___||___||___|
     /____________________\
-    välkommen till vår bank!
+    välkommen till din bank!
 ");
         }
     }

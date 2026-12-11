@@ -37,7 +37,7 @@ namespace Byte_Squad_Bank.Modules
             lastTimeCheck = DateTime.Now;
         }
 
-        //This method is used to add a user to the CompletedTransactions dictionary.
+        //The AddUserToTransactionList method is used to add a user to the CompletedTransactions dictionary.
         //Parameters:
         // userID stands for the usersID and is used to connect to the userId with a new list of transactions.
         // Returns:
@@ -50,7 +50,7 @@ namespace Byte_Squad_Bank.Modules
             }
         }
 
-        //This method is used for returning the completd transactions list.
+        //The GetCompletedTransactionsList() method is used for returning the completd transactions list.
         //Parameters:
         // customer stands for a custmer that we are going to get the completed transactions list for.
         // Returns:
@@ -61,7 +61,7 @@ namespace Byte_Squad_Bank.Modules
             return CompletedTransactions[customer.UserID];
         }
 
-        //This method is used for returning the pending transactions list.
+        //The GetPendingTransactionsList() method is used for returning the pending transactions list.
         //Parameters:
         // customer stands for a custmer that we are going to get the pending transactions list for.
         // Returns:
@@ -80,7 +80,7 @@ namespace Byte_Squad_Bank.Modules
             return UserPendingTransactions;
         }
 
-        //This method is used for creating a transfer and adding it to the pending transactions queue.
+        //The CreateTransfer() method is used for creating a transfer and adding it to the pending transactions queue.
         //The method automatically withdraw the amount sent from the sender and will deposit the amount to the receiver when the transfers get completed every 15 minutes.
         //Parameters:
         // customer stands for a custmer that we going to get the completed transactions list for.
@@ -102,7 +102,7 @@ namespace Byte_Squad_Bank.Modules
             PendingTransactions.Enqueue(transaction);
         }
 
-        //This method prints both the completed and pending transactions for a choosen user.
+        //The ShowTransactions() method prints both the completed and pending transactions for a choosen user.
         //Parameters:
         // customer stands for a custmer that we going to be printing the lists for.
         // Returns:
@@ -139,7 +139,7 @@ namespace Byte_Squad_Bank.Modules
             }
         }
 
-        //This method completes all the pending transactions and puts them in the completed transactions list.
+        //The CompletePendingTransactions() method completes all the pending transactions and puts them in the completed transactions list.
         //No parameters.
         // Returns:
         // void
@@ -163,7 +163,7 @@ namespace Byte_Squad_Bank.Modules
             }
         }
 
-        //This method is used to check the 15 minute intervals for completing pending transactions.
+        //The CheckTransactionsTimer() method is used to check the 15 minute intervals for completing pending transactions.
         //No paramters
         // Returns:
         // void
