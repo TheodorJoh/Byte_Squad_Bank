@@ -1,8 +1,9 @@
-﻿using System;
+﻿using Byte_Squad_Bank.Modules.Accounts;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Byte_Squad_Bank.Modules
+namespace Byte_Squad_Bank.Modules.Users
 {
     public class UserManagement
     {
@@ -10,15 +11,27 @@ namespace Byte_Squad_Bank.Modules
 
         private AccountManagement accountManagement;
 
+        private TransactionManagement transactionManagement;
+
         private int nextUserID = 1;
 
-        public UserManagement(AccountManagement accountManagement)
+        public UserManagement(AccountManagement accountManagement, TransactionManagement transactionManagement)
         {
             this.accountManagement = accountManagement;
+            this.transactionManagement = transactionManagement;
+        }
+
+        public List<User> GetUsers()
+        {
+            return users;
         }
 
         public bool CheckLogin(string username, string pincode, out User? user)
         {
+            user = null;
+            if (!Helper_Methods.NoSpacesAndNull(username) || !Helper_Methods.NoSpacesAndNull(pincode)) {
+                return false;
+            }
             foreach (User LoopUser in users)
             {
                 if (LoopUser.Username.ToLower() == username.ToLower() && LoopUser.Pincode == pincode)
@@ -27,7 +40,6 @@ namespace Byte_Squad_Bank.Modules
                     return true;
                 }
             }
-            user = null;
             return false;
         }
         public User? CreateUser(string username, string pincode, string role)
@@ -43,7 +55,7 @@ namespace Byte_Squad_Bank.Modules
             foreach (User existingUser in users)
             {
                 if (existingUser.Username.Equals(username,
-                    StringComparison.OrdinalIgnoreCase))
+                    StringComparison.OrdinalIgnoreCase) || existingUser.Pincode == pincode)
                 {
                     return null;
                 }
@@ -71,6 +83,7 @@ namespace Byte_Squad_Bank.Modules
 
             if (user.GetType() == typeof(PrivateCustomer))
             {
+                transactionManagement.AddUserToTransactionList(user.UserID);
                 accountManagement.AddUserToAccountsList(user.UserID);
                 accountManagement.AddCheckingAccount((PrivateCustomer)user, "PrivatKonto", Currency.SEK);
             }

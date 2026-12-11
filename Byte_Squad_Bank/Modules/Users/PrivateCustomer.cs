@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Byte_Squad_Bank.Modules
+namespace Byte_Squad_Bank.Modules.Users
 {
     // En vanlig bankkund som ärver från User.
     public class PrivateCustomer : User
@@ -13,8 +13,8 @@ namespace Byte_Squad_Bank.Modules
 
         }
 
-        // sparar kundens skuld när kunden tar lån
-        public decimal TotalDebt { get; set; }
+        //sparar kundens alla lån så vi kan räkna ut tidigare skulder.
+        public List<Loan> Loans { get; set; } = new List<Loan>();
 
     }
 }

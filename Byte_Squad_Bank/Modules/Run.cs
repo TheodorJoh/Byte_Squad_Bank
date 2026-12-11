@@ -1,22 +1,38 @@
-﻿using System;
+﻿using Byte_Squad_Bank.Modules.Users;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Byte_Squad_Bank.Modules
 {
+    //Run class 
+    //This the the class where all the code is executed.
+    //The class only has one method which is the run() method which runs everything.
+
+    //The class also has a login lockout that make it so that a user it locked out if they type their pincode or username wrong three times for 3 minutes.
+
     public class Run
     {
         private Bank Byte_Squad_Bank = new Bank("Byte_Squad_Bank");
+        
         public void run()
         {
             int FailedLogins = 0;
-            int FailedLoginTimeout = 3;
+            DateTime BankFailedLoginTimeout = DateTime.MinValue;
             string enteredUsername;
             string enteredPinCode;
             while (true)
             {
                 Console.Clear();
-                Console.WriteLine("Välkommen till Byte Squad Bank!!!");
+                BankLogo.ShowLogo();
+                if(DateTime.Now <  BankFailedLoginTimeout)
+                {
+                    TimeSpan RemainingTime = BankFailedLoginTimeout - DateTime.Now;
+                    Console.WriteLine($"Du är utelåst i {RemainingTime.Minutes} minuter och {RemainingTime.Seconds} sekunder");
+                    Helper_Methods.WaitForEnter();
+                    Console.Clear();
+                    continue;
+                }
                 Console.WriteLine();
                 Console.WriteLine("Skriv in dina inloggningsuppgifter för att logga in!");
                 while (true)
@@ -25,6 +41,21 @@ namespace Byte_Squad_Bank.Modules
                     enteredUsername = Console.ReadLine();
                     Console.Write("Pin-kod (4 siffror): ");
                     enteredPinCode = Console.ReadLine();
+                    User user = Byte_Squad_Bank.UserManagement.FindUser(enteredUsername);
+                    if(user != null && user.LockedOut)
+                    {
+                        if(DateTime.Now < user.LockedOutTime)
+                        {
+                            TimeSpan RemainingTime = user.LockedOutTime - DateTime.Now;
+                            Console.WriteLine($"Du är utelåst från banken i {RemainingTime.Minutes} minuter och {RemainingTime.Seconds} sekunder");
+                            Helper_Methods.WaitForEnter();
+                            continue;
+                        }
+                        else
+                        {
+                            user.ResetPinAttemps();
+                        }
+                    }
                     Console.WriteLine("");
 
                     if (Byte_Squad_Bank.UserManagement.CheckLogin(enteredUsername, enteredPinCode, out User LoggedInUser))
@@ -33,11 +64,11 @@ namespace Byte_Squad_Bank.Modules
                         FailedLogins = 0;
                         if (LoggedInUser.GetType() == typeof(Admin))
                         {
-                            Menu.ShowAdminMenu((Admin)LoggedInUser, Byte_Squad_Bank);
+                            AdminMenu.ShowAdminMenu((Admin)LoggedInUser, Byte_Squad_Bank);
                         }
                         if (LoggedInUser.GetType() == typeof(PrivateCustomer))
                         {
-                            Menu.ShowCustomerMenu((PrivateCustomer)LoggedInUser, Byte_Squad_Bank);
+                            CustomerMenu.ShowCustomerMenu((PrivateCustomer)LoggedInUser, Byte_Squad_Bank);
                         }
               
                         break;
@@ -46,12 +77,13 @@ namespace Byte_Squad_Bank.Modules
                     Console.WriteLine("Fel användarnamn eller pinkod");
                     if (FailedLogins >= 3)
                     {
-                        Console.WriteLine($"Du har använt upp dina 3 försök och är nu utelåst i {FailedLoginTimeout} minuter");
-                        Thread.Sleep(TimeSpan.FromMinutes(FailedLoginTimeout));
+                        BankFailedLoginTimeout = DateTime.Now.AddMinutes(3);
                         FailedLogins = 0;
-                        Console.WriteLine("Du har nu 3 till försök att logga in");
+                        break;
                     }
                     Helper_Methods.WaitForEnter();
+                    Console.Clear();
+                    BankLogo.ShowLogo();
 
                 }
             }
