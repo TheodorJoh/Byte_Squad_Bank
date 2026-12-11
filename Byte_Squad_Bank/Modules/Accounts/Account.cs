@@ -18,14 +18,48 @@ namespace Byte_Squad_Bank.Modules.Accounts
             Balance = balance;
         }
 
-        public void Deposit(decimal amount)
+        public void Withdraw()
         {
+            
+           decimal amount = Helper_Methods.TheRightAmountD(Balance);
+
             Balance = Balance - amount;
+
+            Console.WriteLine("Ditt nya salo: " + Balance);   
+            
         }
 
-        public void Withdraw(decimal amount) 
+        public decimal WithdrawTransfer()
         {
+
+            decimal amount = Helper_Methods.TheRightAmountD(Balance);
+
             Balance = Balance - amount;
+
+            Console.WriteLine("Ditt nya salo: " + Balance);
+
+            return amount;
         }
+
+        public void DepositTransfer(decimal amount)
+        {
+
+
+            Balance = Balance + amount;
+
+            Console.WriteLine("Ditt nya salo: " + Balance);
+
+        }
+        public void Deposit()
+        {
+
+            decimal amount = Helper_Methods.TheRightAmountW(Balance);
+
+            Balance = Balance + amount;
+
+            Console.WriteLine("Ditt nya salo: " + Balance);
+
+        }
+
     }
 }

@@ -182,5 +182,72 @@ namespace Byte_Squad_Bank.Modules
 
             }
         }
+
+        public static decimal TheRightAmountD(decimal AccountBalance) 
+        {
+
+            
+            while (true)
+            {
+
+                decimal SafteNumber = 0;
+
+                if (AccountBalance == 0)
+                {
+
+                    Console.WriteLine("Jag är ledsen du är för fattig, kom tillbaka när du är lite hmmm.. RIKARE.");
+
+                    return SafteNumber;
+
+
+                }
+
+                Console.WriteLine("Hur mycket vill du ta ut?");
+
+                decimal amount = Helper_Methods.ReadDecimal("Summa: ");
+
+
+                if (amount < 0)
+                {
+                    Console.WriteLine("Cant inte ta ut ett negativt");
+
+                    continue;
+                }
+
+                if (amount > AccountBalance)
+                {
+                    Console.WriteLine("Kan inte ta ut mer än vad du har");
+                    continue;
+                }
+
+                return amount;
+                
+            }
+
+            
+        
+        }
+
+        public static decimal TheRightAmountW(decimal AccountBalance)
+        {
+
+
+            while (true)
+            {
+
+                decimal amount = Helper_Methods.ReadDecimal("Summa: ");
+
+
+                if (amount < 0)
+                {
+                    Console.WriteLine("Kan inte ta ut ett negativt");
+
+                    continue;
+                }
+
+                return amount;
+
+            }
+        }
     }
 }

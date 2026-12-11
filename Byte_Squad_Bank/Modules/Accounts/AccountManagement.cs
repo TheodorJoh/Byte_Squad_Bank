@@ -17,8 +17,10 @@ namespace Byte_Squad_Bank.Modules.Accounts
             CurrencyManagement = currencyManagement;
         }
 
+
         public void AddCheckingAccount(PrivateCustomer customer, string name, Currency currency)
         {
+
             CheckingsAccount NewAccount = new CheckingsAccount(name, currency, 100); //Change balance back to 0 after testing is done // Theodor
             userAccounts[customer.UserID].Add(NewAccount);
             // Create a new account
@@ -27,18 +29,13 @@ namespace Byte_Squad_Bank.Modules.Accounts
 
         public void AddSavingsAccount(PrivateCustomer customer, string name, Currency currency, decimal interest)
         {
-            CheckingsAccount NewAccount = new CheckingsAccount(name, currency, 100); //Change balance back to 0 after testing is done // Theodor
+            SavingsAccount NewAccount = new SavingsAccount(name, currency, 0, interest); //Change balance back to 0 after testing is done // Theodor
             userAccounts[customer.UserID].Add(NewAccount);
+
             // Creat a new savingsaccount
             //Add new savingaccount to the customers list of accounts
         }
 
-        public void TransferOwn(Account fromAccount, Account toAccount, decimal amount)
-        {
-            //  Check that it is not the same account and that they have money
-
-            //Convert the currency with the help of CurrencyManagement.Convert(amount, fromAccount.Currency, toAccount.Currency)
-        }
 
         public List<Account> GetAccountsList(PrivateCustomer customer)
         {
