@@ -59,19 +59,19 @@ namespace Byte_Squad_Bank.Modules
                         HandleShowAccounts(customer, bank);
                         break;
                     case 2:
-                        //TransferToAccount
+                        HandleTransferOwn(customer, bank);
                         break;
                     case 3:
                         HandleTransferTo(customer, bank);
                         break;
                     case 4:
-                        //DepositMoney()
+                        HandleDeposit(customer, bank);
                         break;
                     case 5:
                         HandleWithdraw(customer, bank);
                         break;
                     case 6:
-                        //CreateAccunt()
+                        HandleAddAccount(customer, bank);
                         break;
                     case 7:
                         HandleTakeLoan(customer, bank);
@@ -265,12 +265,37 @@ namespace Byte_Squad_Bank.Modules
         // void
         public static void HandleAddAccount(PrivateCustomer customer, Bank bank)
         {
-            //Felix
-            //Vilket konto vill du skapa
-            //1. PrivatoKonto
-            //2. Sparkonto
-            //Vilket namn vill du ha på kontot
-            //Vilken valuta ska kontot ha
+
+            Console.WriteLine("Vad vill du att konto ska hetta? ");
+            string name = Console.ReadLine();
+
+
+            Console.WriteLine("Vilket konto vill du skapa: ");
+            Console.WriteLine("1. Privatkonto");
+            Console.WriteLine("2. Sparkonto");
+
+            int choice = Helper_Methods.ReadInt("Vilket konto vill du skapa? ", 1, 2);
+
+            Console.WriteLine(Currency.SEK.Code);
+            Console.WriteLine($"1 {Currency.SEK.Code}");
+            Console.WriteLine($"2 {Currency.USD.Code}");
+            Console.WriteLine($"3 {Currency.EUR.Code}");
+
+            int choice2 = Helper_Methods.ReadInt("Vilken valuta vill du ha? ", 1, 3);
+
+            decimal interest = 1.05m;
+
+            switch (choice, choice2)
+            {
+
+                case (1, 1): bank.AccountManagement.AddCheckingAccount(customer, name, Currency.SEK); break;
+                case (1, 2): bank.AccountManagement.AddCheckingAccount(customer, name, Currency.EUR); break;
+                case (1, 3): bank.AccountManagement.AddCheckingAccount(customer, name, Currency.USD); break;
+                case (2, 1): bank.AccountManagement.AddSavingsAccount(customer, "+ " + name, Currency.SEK, interest); break;
+                case (2, 2): bank.AccountManagement.AddSavingsAccount(customer, "+ " + name, Currency.EUR, interest); break;
+                case (2, 3): bank.AccountManagement.AddSavingsAccount(customer, "+ " + name, Currency.USD, interest); break;
+
+            }
         }
 
         //The HandleTakeLoan() method is used to take a loan for a user.

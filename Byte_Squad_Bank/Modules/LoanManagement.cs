@@ -35,8 +35,8 @@ namespace Byte_Squad_Bank.Modules
                 return;
             }
 
-        //    //sparar kundens totala saldo från alla kontom
-        //    decimal totalBalance = 0;
+            //sparar kundens totala saldo från alla kontom
+            decimal totalBalance = 0;
 
             //här skapar jag en foreach för att gå igenom kundens alla konton och lägger ihop saldon.
             //vi skapar och sparar saldo, går igenom en konto, vilken samling, och lägger till ett total saldo.
@@ -66,21 +66,21 @@ namespace Byte_Squad_Bank.Modules
             decimal maxLoan = (totalBalance * 5) - totalDebt;
 
 
-        //    if (amount > maxLoan)
-        //    {
-        //        Console.WriteLine("Loan is too high");
-        //        return;
+            if (amount > maxLoan)
+            {
+                Console.WriteLine("Loan is too high");
+                return;
 
-        //    }
+            }
 
-        //    //bestämmer räntan på lånet till 5%
-        //    decimal interestRate = 0.05m;
+            //bestämmer räntan på lånet till 5%
+            decimal interestRate = 0.05m;
 
-        //    //räknar ut hur mycket kunden måste betala tilbaka i ränta
-        //    decimal interest = amount * interestRate;
+            //räknar ut hur mycket kunden måste betala tilbaka i ränta
+            decimal interest = amount * interestRate;
 
-        //    // lägger ihop lånebeloppet plus rentan för att få otala summan på återbetalning
-        //    decimal totalRepayment = amount + interest;
+            // lägger ihop lånebeloppet plus rentan för att få otala summan på återbetalning
+            decimal totalRepayment = amount + interest;
 
             if (totalRepayment > maxLoan)
             {
@@ -106,7 +106,7 @@ namespace Byte_Squad_Bank.Modules
           
 
             
-        //}
+        }
 
     }
 }
