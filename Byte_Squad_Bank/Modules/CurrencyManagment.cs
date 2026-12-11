@@ -23,6 +23,8 @@ namespace Byte_Squad_Bank.Modules
             {Currency.EUR.Code, 11m},
         };
 
+        public DateTime LastRateUpdate { get; set; } = DateTime.MinValue;
+
         //The Convert() method is used to convert one currency to another.
         //Parameters:
         // Amount is a decimal that stands for the amount that needs to be converted.
@@ -45,6 +47,7 @@ namespace Byte_Squad_Bank.Modules
         public void UpdateRate(Currency currency, decimal Rate)
         {
             RatesToSEK[currency.Code] = Rate;
+            LastRateUpdate = DateTime.Now;
         }
         //The UpdateRates() method is used to update the exchanges rates automatically through an API
         //No parameters
@@ -87,6 +90,7 @@ namespace Byte_Squad_Bank.Modules
                 {
                     RatesToSEK[pair.Key] = pair.Value;
                 }
+                LastRateUpdate = DateTime.Now;
                 return true;
             }
             catch (Exception) { return false; }

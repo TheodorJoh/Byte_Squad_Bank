@@ -64,6 +64,12 @@ namespace Byte_Squad_Bank.Modules
                         FailedLogins = 0;
                         if (LoggedInUser.GetType() == typeof(Admin))
                         {
+                            TimeSpan TimeSinceLastUpdate = DateTime.Now - Byte_Squad_Bank.CurrencyManagment.LastRateUpdate;
+                            if(TimeSinceLastUpdate.TotalDays >= 1)
+                            {
+                                Console.WriteLine($"Växelkursen behöver uppdateras! Den uppdaterades senast {TimeSinceLastUpdate.Days} dagar och {TimeSinceLastUpdate.Hours}");
+                                Helper_Methods.WaitForEnter();
+                            }
                             AdminMenu.ShowAdminMenu((Admin)LoggedInUser, Byte_Squad_Bank);
                         }
                         if (LoggedInUser.GetType() == typeof(PrivateCustomer))
