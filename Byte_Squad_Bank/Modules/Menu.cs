@@ -55,26 +55,19 @@ namespace Byte_Squad_Bank.Modules
                         //TransferToAccount
                         break;
                     case 3:
+                        
                         HandleTransferTo(customer, bank);
+                        
                         break;
                     case 4:
-                        //DepositMoney()
 
-                        Menu MenuChoise = new Menu();
-
-                        Console.WriteLine("Till vilket konto vill du ge pengr till?");
-
-                        int val = MenuChoise.IntDoNotCrash();
-
-                        Console.WriteLine("Hur myckte vill du sätta in?");
-                        decimal TaUt = MenuChoise.DecimalDoNotCrash();
-
-                       
-
+                        HandleDeposit(customer, bank);
 
                         break;
                     case 5:
-                        //WithdrawMoney()
+
+                        HandleWithdraw(customer, bank);
+
                         break;
                     case 6:
                         //CreateAccunt()
@@ -160,7 +153,7 @@ namespace Byte_Squad_Bank.Modules
         }
 
         public static void HandleTransferOwn(PrivateCustomer customer, Bank bank) {
-            //Theodor
+            //Felix
 
         }
 
@@ -257,16 +250,39 @@ namespace Byte_Squad_Bank.Modules
 
             //Theodor
 
-        public static void HandleDeposit(PrivateCustomer customer) { 
-          //Felix
-        }
+        public static void HandleDeposit(PrivateCustomer customer, Bank bank) 
+        {
+            List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
+            Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ta ut pengar ifrån");
 
-        public static void HandleWithdraw(PrivateCustomer customer) { 
+            ChosenAccount.Deposit();
+
             //Felix
         }
 
-        public static void HandleAddAccount(PrivateCustomer customer, Bank bank) { 
+        public static void HandleWithdraw(PrivateCustomer customer, Bank bank)
+        {
+            List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
+            Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ta ut pengar ifrån");
+
+            ChosenAccount.Withdraw();
+
+            //Console.WriteLine("Hur mycket vill du ta ut?");
+            //decimal amount = Helper_Methods.ReadDecimal("Summa: ");
+            //ChosenAccount.Withdraw(amount);
+
             //Felix
+            //Visa konton
+            //Välj
+            //Hur mycket
+        }
+
+        public static void HandleAddAccount(PrivateCustomer customer, Bank bank) 
+        { 
+            //Felix
+        
+        
+        
         }
 
         public static void HandleTakeLoan(PrivateCustomer customer, Bank bank) { 

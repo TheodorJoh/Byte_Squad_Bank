@@ -17,72 +17,25 @@ namespace Byte_Squad_Bank.Modules
             Balance = balance;
         }
 
-        public void Deposit(decimal amount, AccountManagement account)
+        public void Withdraw()
+        {
+            
+           decimal amount = Helper_Methods.TheRightAmountD(Balance);
+
+            Balance = Balance - amount;
+
+            Console.WriteLine("Ditt nya salo: " + Balance);   
+            
+        }
+
+        public void Deposit()
         {
 
-            while (true)
-            {
-                Console.WriteLine("Till vilket konto vill du ge pengr till?");
+            decimal amount = Helper_Methods.TheRightAmountW(Balance);
 
-                int val = IntDoNotCrash();
+            Balance = Balance + amount;
 
-                Console.WriteLine("Hur myckte vill du sätta in?");
-                decimal TaUt = DecimalDoNotCrash();
-
-                Account c = account.AccountList[val];
-
-                if (TaUt < 0)
-                {
-                    Console.WriteLine("Cant take out a negativ");
-
-                    break;
-                }
-
-                //if (TaUt > c.Balance)
-                //{
-                //    Console.WriteLine("You cant take out more than you have");
-                //    break;
-                //}
-
-                c.Balance = c.Balance + TaUt;
-
-                break;
-            }
-
-            }
-
-        public void Withdraw(decimal amount, AccountManagement account)
-        {
-
-            while (true)
-            {
-                Console.WriteLine("Från vilket konto vill du ta ifrån");
-
-                int val = IntDoNotCrash();
-
-                Console.WriteLine("Hur mycket vill du ta ut?");
-                decimal TaUt = DecimalDoNotCrash();
-
-                Account c = account.AccountList[val];
-
-                if (TaUt < 0)
-                {
-                    Console.WriteLine("Cant inte ta ut ett negativt");
-
-                    break;
-                }
-
-                if (TaUt > c.Balance)
-                {
-                    Console.WriteLine("Kan inte ta ut mer än vad du har");
-                    break;
-                }
-
-                c.Balance = c.Balance - TaUt;
-
-                break;
-
-            }
+            Console.WriteLine("Ditt nya salo: " + Balance);
 
         }
 
@@ -111,9 +64,6 @@ namespace Byte_Squad_Bank.Modules
             return NewDecimal;
 
         }
-
-
-
 
     }
 }

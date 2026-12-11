@@ -52,19 +52,19 @@ namespace Byte_Squad_Bank
 
                         test.creatNewAccount(new KontoBasen(AccountName, SEK, MoneyOnAccount, NotMyUserID));
 
-                        test.ShowAccount(); 
+                    //    test.ShowAccount(); 
                         break; 
                    
                     
-                    case "2": test.ShowAccount(); break; 
+                    case "2":  break; 
 
-                    case "3": test.Withdraw(); break;
+                    //case "3": test.Withdraw(); break;
 
-                    case "4": test.Deposit(); break;
+                    //case "4": test.Deposit(); break;
 
-                    case "5": test.transferToDifAccount(); break;
+                    //case "5": test.transferToDifAccount(); break;
 
-                    case "6": test.transferToDifAccountWithDifCurrensy(); break;
+                    //case "6": test.transferToDifAccountWithDifCurrensy(); break;
 
                     case "7": dum = 1; break;
                                 
@@ -72,76 +72,81 @@ namespace Byte_Squad_Bank
             }
         }
 
-        
-        public void Deposit() 
+        public void creatNewAccount(KontoBasen konto)
         {
-
-            while (true)
-            {
-                Console.WriteLine("Till vilket konto vill du ge pengr till?");
-
-                int val = IntDoNotCrash();
-
-                Console.WriteLine("Hur myckte vill du sätta in?");
-                decimal TaUt = DecimalDoNotCrash();
-
-                KontoBasen c = KONTOBAS[val];
-
-                if (TaUt < 0)
-                {
-                    Console.WriteLine("Cant take out a negativ");
-
-                    break;
-                }
-
-                //if (TaUt > c.Balance)
-                //{
-                //    Console.WriteLine("You cant take out more than you have");
-                //    break;
-                //}
-
-                c.Balance = c.Balance + TaUt;
-
-                break;
-
-            }
-
+            KONTOBAS.Add(konto);
         }
 
 
-        public void Withdraw() 
-        {
+        //public void Deposit() 
+        //{
 
-            while (true)
-            {
-                Console.WriteLine("Från vilket konto vill du ta ifrån");
+        //    while (true)
+        //    {
+        //        Console.WriteLine("Till vilket konto vill du ge pengr till?");
 
-                int val = IntDoNotCrash();
+        //        int val = IntDoNotCrash();
 
-                Console.WriteLine("Hur mycket vill du ta ut?");
-                decimal TaUt = DecimalDoNotCrash();
+        //        Console.WriteLine("Hur myckte vill du sätta in?");
+        //        decimal TaUt = DecimalDoNotCrash();
 
-                KontoBasen c = KONTOBAS[val];
-                
-                if (TaUt < 0)
-                {
-                    Console.WriteLine("Cant inte ta ut ett negativt");
+        //        KontoBasen c = KONTOBAS[val];
 
-                    break;
-                }
+        //        if (TaUt < 0)
+        //        {
+        //            Console.WriteLine("Cant take out a negativ");
 
-                if (TaUt > c.Balance) 
-                {
-                    Console.WriteLine("Kan inte ta ut mer än vad du har");
-                    break;
-                }
+        //            break;
+        //        }
 
-                c.Balance = c.Balance - TaUt;
+        //        //if (TaUt > c.Balance)
+        //        //{
+        //        //    Console.WriteLine("You cant take out more than you have");
+        //        //    break;
+        //        //}
 
-                break;
-            
-            }
-        }
+        //        c.Balance = c.Balance + TaUt;
+
+        //        break;
+
+        //    }
+
+        //}
+
+
+        //public void Withdraw() 
+        //{
+
+        //    while (true)
+        //    {
+        //        Console.WriteLine("Från vilket konto vill du ta ifrån");
+
+        //        int val = IntDoNotCrash();
+
+        //        Console.WriteLine("Hur mycket vill du ta ut?");
+        //        decimal TaUt = DecimalDoNotCrash();
+
+        //        KontoBasen c = KONTOBAS[val];
+
+        //        if (TaUt < 0)
+        //        {
+        //            Console.WriteLine("Cant inte ta ut ett negativt");
+
+        //            break;
+        //        }
+
+        //        if (TaUt > c.Balance) 
+        //        {
+        //            Console.WriteLine("Kan inte ta ut mer än vad du har");
+        //            break;
+        //        }
+
+        //        c.Balance = c.Balance - TaUt;
+
+        //        break;
+
+        //    }
+        //}
 
         //public void ShowAccount()
         //{
@@ -153,192 +158,186 @@ namespace Byte_Squad_Bank
         //}
 
 
-        public void creatNewAccount(KontoBasen konto)
-        {
-            KONTOBAS.Add(konto);
-        }
 
+        //public void transferToDifAccount()
+        //{
 
+        //    while (true)
+        //    {
 
-        public void transferToDifAccount()
-        {
+        //        //ShowAccount();
 
-            while (true)
-            {
+        //        Console.WriteLine("from what acount do you want to take from?");
 
-                ShowAccount();
+        //        int val = IntDoNotCrash();
 
-                Console.WriteLine("from what acount do you want to take from?");
+        //        Console.WriteLine("how much do you want to take");
+        //        decimal TaUt = DecimalDoNotCrash();
 
-                int val = IntDoNotCrash();
+        //        KontoBasen c = KONTOBAS[val];
 
-                Console.WriteLine("how much do you want to take");
-                decimal TaUt = DecimalDoNotCrash();
+        //        Console.WriteLine("Too which accout?");
 
-                KontoBasen c = KONTOBAS[val];
+        //        int val2 = IntDoNotCrash();
 
-                Console.WriteLine("Too which accout?");
+        //        KontoBasen d = KONTOBAS[val2];
 
-                int val2 = IntDoNotCrash();
+        //        int saftyStop = KONTOBAS.Count - 1;
 
-                KontoBasen d = KONTOBAS[val2];
 
-                int saftyStop = KONTOBAS.Count - 1;
+        //        if (val2 < 0 || val2 > saftyStop) 
+        //        {
+        //            break;                
+        //        }
 
+        //        if (val < 0 || val > saftyStop)
+        //        {
+        //            break;
+        //        }
 
-                if (val2 < 0 || val2 > saftyStop) 
-                {
-                    break;                
-                }
+        //        if (TaUt < 0)
+        //        {
+        //            Console.WriteLine("Cant take out a negativ");
+        //            break;
+        //        }
 
-                if (val < 0 || val > saftyStop)
-                {
-                    break;
-                }
+        //        if (TaUt > c.Balance)
+        //        {
+        //            Console.WriteLine("You cant take out more than you have");
+        //            break;
+        //        }
 
-                if (TaUt < 0)
-                {
-                    Console.WriteLine("Cant take out a negativ");
-                    break;
-                }
+        //        c.Balance = c.Balance - TaUt;
 
-                if (TaUt > c.Balance)
-                {
-                    Console.WriteLine("You cant take out more than you have");
-                    break;
-                }
+        //        d.Balance = d.Balance + TaUt;
 
-                c.Balance = c.Balance - TaUt;
+        //        break;
 
-                d.Balance = d.Balance + TaUt;
+        //    }
+        //}
 
-                break;
 
-            }
-        }
+        //public void transferToDifAccountWithDifCurrensy()
+        //{
 
-        
-        public void transferToDifAccountWithDifCurrensy()
-        {
+        //    while (true)
+        //    {
 
-            while (true)
-            {
+        //        //ShowAccount();
 
-                ShowAccount();
+        //        Console.WriteLine("from what acount do you want to take from?");
 
-                Console.WriteLine("from what acount do you want to take from?");
+        //        int val = IntDoNotCrash();
+        //        int saftyStop = KONTOBAS.Count - 1;
 
-                int val = IntDoNotCrash();
-                int saftyStop = KONTOBAS.Count - 1;
+        //        if (val > saftyStop) 
+        //        {
 
-                if (val > saftyStop) 
-                {
+        //            Console.WriteLine("Det kontot finns inte");
+        //            break;
 
-                    Console.WriteLine("Det kontot finns inte");
-                    break;
-                
-                }
+        //        }
 
 
-                if (val < 0)
-                {
+        //        if (val < 0)
+        //        {
 
-                    Console.WriteLine("Det kontot finns inte");
-                    break;
+        //            Console.WriteLine("Det kontot finns inte");
+        //            break;
 
-                }
+        //        }
 
-                Console.WriteLine("how much do you want to take");
-                decimal TaUt = DecimalDoNotCrash();
+        //        Console.WriteLine("how much do you want to take");
+        //        decimal TaUt = DecimalDoNotCrash();
 
-                KontoBasen c = KONTOBAS[val];
+        //        KontoBasen c = KONTOBAS[val];
 
 
-                Console.WriteLine("Too which accout?");
+        //        Console.WriteLine("Too which accout?");
 
-                int val2 = IntDoNotCrash();
+        //        int val2 = IntDoNotCrash();
 
-                KontoBasen d = KONTOBAS[val2];
+        //        KontoBasen d = KONTOBAS[val2];
 
-                
 
-                
 
-                if (d.NOTUSERID != 0) 
-                {
-                    Console.WriteLine("Not youre acount");
-                    break;
-                                
-                }
 
-                if (val2 < 0 || val2 > saftyStop)
-                {
-                    break;
-                }
 
-                if (val < 0 || val > saftyStop)
-                {
-                    break;
-                }
+        //        if (d.NOTUSERID != 0) 
+        //        {
+        //            Console.WriteLine("Not youre acount");
+        //            break;
 
-                if (TaUt < 0)
-                {
-                    Console.WriteLine("Cant take out a negativ");
-                    break;
-                }
+        //        }
 
-                if (TaUt > c.Balance)
-                {
+        //        if (val2 < 0 || val2 > saftyStop)
+        //        {
+        //            break;
+        //        }
 
-                    Console.WriteLine("You cant take out more than you have");
-                    break;
-                }
+        //        if (val < 0 || val > saftyStop)
+        //        {
+        //            break;
+        //        }
 
-                if (c.Valuta != d.Valuta) 
-                {
-                    if (c.Valuta == 0  && d.Valuta == 1)
-                    {
+        //        if (TaUt < 0)
+        //        {
+        //            Console.WriteLine("Cant take out a negativ");
+        //            break;
+        //        }
 
-                        c.Balance = c.Balance - TaUt;
+        //        if (TaUt > c.Balance)
+        //        {
 
+        //            Console.WriteLine("You cant take out more than you have");
+        //            break;
+        //        }
 
-                        TaUt = TaUt * 10;
+        //        if (c.Valuta != d.Valuta) 
+        //        {
+        //            if (c.Valuta == 0  && d.Valuta == 1)
+        //            {
 
-                        d.Balance = d.Balance + TaUt;
+        //                c.Balance = c.Balance - TaUt;
 
-                    }
-                }
 
-                break;
+        //                TaUt = TaUt * 10;
 
-            }
-        }
+        //                d.Balance = d.Balance + TaUt;
 
-        public int IntDoNotCrash() 
-        {
+        //            }
+        //        }
 
-            string Input = Console.ReadLine();
+        //        break;
 
-            bool Nummber;
-            int NewInt;
-            Nummber = int.TryParse(Input, out NewInt);
+        //    }
+        //}
 
-            return NewInt;
+        //public int IntDoNotCrash() 
+        //{
 
-        }
+        //    string Input = Console.ReadLine();
 
-        public decimal DecimalDoNotCrash()
-        {
+        //    bool Nummber;
+        //    int NewInt;
+        //    Nummber = int.TryParse(Input, out NewInt);
 
-            string Input = Console.ReadLine();
+        //    return NewInt;
 
-            bool Nummber;
-            decimal NewDecimal;
-            Nummber = decimal.TryParse(Input, out NewDecimal);
+        //}
 
-            return NewDecimal;
+        //public decimal DecimalDoNotCrash()
+        //{
 
-        }
+        //    string Input = Console.ReadLine();
+
+        //    bool Nummber;
+        //    decimal NewDecimal;
+        //    Nummber = decimal.TryParse(Input, out NewDecimal);
+
+        //    return NewDecimal;
+
+        //}
 
 
     }
