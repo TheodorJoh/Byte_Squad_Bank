@@ -20,6 +20,11 @@ namespace Byte_Squad_Bank.Modules
             this.transactionManagement = transactionManagement;
         }
 
+        public List<User> GetUsers()
+        {
+            return users;
+        }
+
         public bool CheckLogin(string username, string pincode, out User? user)
         {
             user = null;

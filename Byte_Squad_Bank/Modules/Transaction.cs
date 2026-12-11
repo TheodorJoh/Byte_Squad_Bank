@@ -21,7 +21,7 @@ namespace Byte_Squad_Bank.Modules
 
         public Transaction(int transactionID, PrivateCustomer sender, PrivateCustomer receiver, Account from, Account to, decimal amount)
         {
-            transactionID = TransactionID;
+            TransactionID = transactionID;
             SenderID = sender.UserID;
             SenderUsername = sender.Username;
             SenderAccount = from;
