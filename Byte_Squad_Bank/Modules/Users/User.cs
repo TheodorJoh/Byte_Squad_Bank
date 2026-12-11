@@ -26,7 +26,7 @@ namespace Byte_Squad_Bank.Modules.Users
             if(FailedPinAttemps >= 3)
             {
                 LockedOut = true;
-                LockedOutTime = DateTime.Now;
+                LockedOutTime = DateTime.Now.AddMinutes(3);
             }
         }
 

@@ -30,6 +30,7 @@ namespace Byte_Squad_Bank.Modules
                     TimeSpan RemainingTime = BankFailedLoginTimeout - DateTime.Now;
                     Console.WriteLine($"Du är utelåst i {RemainingTime.Minutes} minuter och {RemainingTime.Seconds} sekunder");
                     Helper_Methods.WaitForEnter();
+                    Console.Clear();
                     continue;
                 }
                 Console.WriteLine();
