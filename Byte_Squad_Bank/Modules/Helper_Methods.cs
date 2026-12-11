@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Byte_Squad_Bank.Modules.Users;
+using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Text;

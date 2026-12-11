@@ -1,10 +1,11 @@
-﻿using System;
+﻿using Byte_Squad_Bank.Modules.Users;
+using System;
 using System.Collections.Generic;
 using System.Net.Http.Headers;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace Byte_Squad_Bank.Modules
+namespace Byte_Squad_Bank.Modules.Accounts
 {
     public class AccountManagement
     {

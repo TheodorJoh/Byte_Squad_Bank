@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Byte_Squad_Bank.Modules
+namespace Byte_Squad_Bank.Modules.Users
 {
     // En vanlig bankkund som ärver från User.
     public class PrivateCustomer : User

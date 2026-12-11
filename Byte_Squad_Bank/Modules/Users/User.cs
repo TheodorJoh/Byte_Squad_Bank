@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Byte_Squad_Bank.Modules
+namespace Byte_Squad_Bank.Modules.Users
 {
     // Detta är basklassen för alla användare i banken.
     // Vi använder abstract eftersom vi ska skapa olika typer av användare som ärver från User.

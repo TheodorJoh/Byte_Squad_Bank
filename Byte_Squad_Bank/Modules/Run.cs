@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Byte_Squad_Bank.Modules.Users;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -57,11 +58,11 @@ namespace Byte_Squad_Bank.Modules
                         FailedLogins = 0;
                         if (LoggedInUser.GetType() == typeof(Admin))
                         {
-                            Menu.ShowAdminMenu((Admin)LoggedInUser, Byte_Squad_Bank);
+                            AdminMenu.ShowAdminMenu((Admin)LoggedInUser, Byte_Squad_Bank);
                         }
                         if (LoggedInUser.GetType() == typeof(PrivateCustomer))
                         {
-                            Menu.ShowCustomerMenu((PrivateCustomer)LoggedInUser, Byte_Squad_Bank);
+                            CustomerMenu.ShowCustomerMenu((PrivateCustomer)LoggedInUser, Byte_Squad_Bank);
                         }
               
                         break;

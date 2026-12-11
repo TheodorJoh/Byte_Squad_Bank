@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Byte_Squad_Bank.Modules.Accounts;
+using Byte_Squad_Bank.Modules.Users;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.Metrics;
 using System.Reflection;
@@ -7,11 +9,10 @@ using System.Text;
 
 namespace Byte_Squad_Bank.Modules
 {
-    //Menu class
-    //This class hold the menus for both customers and admins. 
-    //The class also hold all the handlers for each menu choice.
+    //CustomerMenu class
+    //This class hold the menus for customers. 
+    //The class also holds all the handllers for methods concerning customers.
     //Methods:
-    //--- Customers ---
     //ShowCustomerMenu()
     //HandleShowAccounts()
     //HandleTransferOwn()
@@ -21,14 +22,8 @@ namespace Byte_Squad_Bank.Modules
     //HandleAddAccount()
     //HandleTakeLoan()
     //HandleShowTransactions()
-    //--- Admins ---
-    //ShowAdminMenu()
-    //HandleCreateUser()
-    //HandleUpdateRates()
-    //HandleShowUsers()
-    //HandleShowUserTransactions()
 
-    public class Menu
+    public class CustomerMenu
     {
 
         public static void ShowCustomerMenu(PrivateCustomer customer, Bank bank)
@@ -91,51 +86,6 @@ namespace Byte_Squad_Bank.Modules
                     return;
                 }
             }
-            }
-
-        public static void ShowAdminMenu(Admin admin, Bank bank)
-        {
-            int menuChoice;
-            Console.Clear();
-            Console.WriteLine($"Välkommen {admin.Username}");
-            while (true)
-            {
-                Console.Clear();
-                bank.TransactionManagement.CheckTransactionsTimer();
-                Console.WriteLine("1. Skapa ny användare");
-                Console.WriteLine("2. Uppdatera växelkursen");
-                Console.WriteLine("3. Visa alla användare");
-                Console.WriteLine("4. Visa en användares transaktioner");
-                Console.WriteLine("4. Logga ut");
-                while (true)
-                {
-                    menuChoice = Helper_Methods.ReadInt("Välj (1-5): ", 1, 5);
-                    Console.WriteLine("");
-                    //Calls the method that matches the users choice.
-                    Console.Clear();
-                    switch (menuChoice)
-                    {
-                        case 1:
-                            HandleCreateUser(bank);
-                            break;
-                        case 2:
-                            //UpdateRates()
-                            break;
-                        case 3:
-                            HandleShowUsers(bank);
-                            break;
-                        case 4:
-                            HandleShowUserTranscations(bank);
-                            break;
-                        case 5:
-                            // Case 5 logs the user out, resetting them back into the login loop.
-                            return;
-                        default:
-                            break;
-                    }
-                    Helper_Methods.WaitForEnter();
-                }
-            }
         }
 
         // --------------------------------------- Customer Handlers ---------------------------------------------------
@@ -145,7 +95,8 @@ namespace Byte_Squad_Bank.Modules
             bank.AccountManagement.ShowAccounts(customer);
         }
 
-        public static void HandleTransferOwn(PrivateCustomer customer, Bank bank) {
+        public static void HandleTransferOwn(PrivateCustomer customer, Bank bank)
+        {
             //Felix
 
         }
@@ -155,7 +106,8 @@ namespace Byte_Squad_Bank.Modules
             Account FromAccount;
             User ReceivingCustomer;
             Console.WriteLine("--- Överföring till annan kund ---");
-            while (true) {
+            while (true)
+            {
 
                 // --- Choose the user that you want to transfer money to. ---
 
@@ -197,7 +149,7 @@ namespace Byte_Squad_Bank.Modules
             Console.WriteLine($"Vilket av {ReceivingCustomer.Username}s konton skall ta emot pengarna");
             for (int i = 0; i < ReceiverAccounts.Count; i++)
             {
-                Console.WriteLine($"{i+1}. {ReceiverAccounts[i].Name}");
+                Console.WriteLine($"{i + 1}. {ReceiverAccounts[i].Name}");
             }
             int ReceiverAccountChoice = Helper_Methods.ReadInt($"Välj (1-{ReceiverAccounts.Count()}): ", 1, ReceiverAccounts.Count());
             Account ToAccount = ReceiverAccounts[ReceiverAccountChoice - 1];
@@ -238,13 +190,15 @@ namespace Byte_Squad_Bank.Modules
         }
 
 
-            //Theodor
+        //Theodor
 
-        public static void HandleDeposit(PrivateCustomer customer) { 
-          //Felix
+        public static void HandleDeposit(PrivateCustomer customer)
+        {
+            //Felix
         }
 
-        public static void HandleWithdraw(PrivateCustomer customer, Bank bank) {
+        public static void HandleWithdraw(PrivateCustomer customer, Bank bank)
+        {
             List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
             Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ta ut pengar ifrån");
             Console.WriteLine("Hur mycket vill du ta ut?");
@@ -257,7 +211,8 @@ namespace Byte_Squad_Bank.Modules
             //Hur mycket
         }
 
-        public static void HandleAddAccount(PrivateCustomer customer, Bank bank) { 
+        public static void HandleAddAccount(PrivateCustomer customer, Bank bank)
+        {
             //Felix
             //Vilket konto vill du skapa
             //1. PrivatoKonto
@@ -303,85 +258,12 @@ namespace Byte_Squad_Bank.Modules
 
             bank.LoanManagement.TakeLoan(customer, selectedAccount, amount);
         }
-        
 
-        public static void HandleShowTransactions(PrivateCustomer customer, Bank bank) { 
+
+        public static void HandleShowTransactions(PrivateCustomer customer, Bank bank)
+        {
             bank.TransactionManagement.ShowTransactions(customer);
         }
 
-        // --------------------------------------  Admin Handlers ------------------------------------------------------
-        private static void HandleShowUsers(Bank bank)
-        {
-            bank.UserManagement.ShowUsers();
-        }
-        private static void HandleCreateUser(Bank bank)
-        {
-            Console.Write("Användarnamn: ");
-            string username = Console.ReadLine() ?? "";
-
-            Console.Write("Pincode: ");
-            string pincode = Console.ReadLine() ?? "";
-
-            Console.WriteLine("1. Customer");
-            Console.WriteLine("2. Admin");
-            Console.WriteLine("3. SystemOwner");
-            Console.Write("Välj roll: ");
-
-            string? choice =  Console.ReadLine();
-            string role = "";
-
-            if (choice == "1")
-                role = "Customer";
-            else if (choice == "2")
-                role = "Admin";
-
-            User? user = bank.UserManagement.CreateUser(username, pincode, role);
-
-            if (user != null)
-                Console.WriteLine("Användaren skapades!");
-            else
-                Console.WriteLine("Kunde inte skapa användaren.");
-        }
-
-        private static void HandleChangeUsername(Bank bank) { 
-            //Albion
-        }
-
-        private static void HandleUpdateRates(Admin admin, Bank bank) { 
-            //Theodor
-        }
-
-        public static void HandleShowUserTranscations(Bank bank)
-        {
-            List<User> users = bank.UserManagement.GetUsers();
-
-            List<PrivateCustomer> customers = new List<PrivateCustomer>();
-
-            foreach(User user in users)
-            {
-                if(user.GetType() == typeof(PrivateCustomer))
-                {
-                    customers.Add((PrivateCustomer)user);
-                }
-            }
-
-            if(customers.Count > 0)
-            {
-                Console.WriteLine("Det finns inga kunder i systmet.");
-            }
-            Console.WriteLine("--- Välj en kund ---");
-            for(int i = 0;i < customers.Count;i++)
-            {
-                Console.WriteLine($"{i + 1}. {customers[i].Username}");
-            }
-
-            int choice = Helper_Methods.ReadInt($"Välj (1-{customers.Count}): ", 1, customers.Count);
-
-            PrivateCustomer chosenCustomer = customers[choice - 1];
-
-            Console.WriteLine();
-
-            bank.TransactionManagement.ShowTransactions(chosenCustomer);
-        }
     }
 }
