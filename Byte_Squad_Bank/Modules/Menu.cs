@@ -7,6 +7,27 @@ using System.Text;
 
 namespace Byte_Squad_Bank.Modules
 {
+    //Menu class
+    //This class hold the menus for both customers and admins. 
+    //The class also hold all the handlers for each menu choice.
+    //Methods:
+    //--- Customers ---
+    //ShowCustomerMenu()
+    //HandleShowAccounts()
+    //HandleTransferOwn()
+    //HandleTransferTo()
+    //HandleDeposit()
+    //HandleWithdraw()
+    //HandleAddAccount()
+    //HandleTakeLoan()
+    //HandleShowTransactions()
+    //--- Admins ---
+    //ShowAdminMenu()
+    //HandleCreateUser()
+    //HandleUpdateRates()
+    //HandleShowUsers()
+    //HandleShowUserTransactions()
+
     public class Menu
     {
 
@@ -60,7 +81,6 @@ namespace Byte_Squad_Bank.Modules
                         break;
                     case 9:
                         // Case 9 logs the user out, resetting them back into the login loop.
-                        //Logout()
                         return;
                     default:
                         break;
@@ -108,7 +128,7 @@ namespace Byte_Squad_Bank.Modules
                             HandleShowUserTranscations(bank);
                             break;
                         case 5:
-                            //Logout()
+                            // Case 5 logs the user out, resetting them back into the login loop.
                             return;
                         default:
                             break;
