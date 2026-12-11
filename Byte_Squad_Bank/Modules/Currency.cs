@@ -13,7 +13,10 @@ namespace Byte_Squad_Bank.Modules
         public static Currency SEK = new Currency("SEK", "Swedish Crowns");
         public static Currency EUR = new Currency("EUR", "Euro");
         public static Currency USD = new Currency("USD", "Dollar");
-        
+
+        //Used for itterating over them when changing all the currencies in the UpdateRates API.
+        public static List<Currency> AllCurrencies = new List<Currency> { SEK, EUR, USD };
+
         //Every currency has a code such as SEK.
         public string Code { get; }
         //Every currency has a name such as Swedish Crowns.

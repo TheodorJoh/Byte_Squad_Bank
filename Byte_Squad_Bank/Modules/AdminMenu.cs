@@ -32,34 +32,31 @@ namespace Byte_Squad_Bank.Modules
                 Console.WriteLine("3. Visa alla användare");
                 Console.WriteLine("4. Visa en användares transaktioner");
                 Console.WriteLine("4. Logga ut");
-                while (true)
+                menuChoice = Helper_Methods.ReadInt("Välj (1-5): ", 1, 5);
+                Console.WriteLine("");
+                //Calls the method that matches the users choice.
+                Console.Clear();
+                switch (menuChoice)
                 {
-                    menuChoice = Helper_Methods.ReadInt("Välj (1-5): ", 1, 5);
-                    Console.WriteLine("");
-                    //Calls the method that matches the users choice.
-                    Console.Clear();
-                    switch (menuChoice)
-                    {
-                        case 1:
-                            HandleCreateUser(bank);
-                            break;
-                        case 2:
-                            //UpdateRates()
-                            break;
-                        case 3:
-                            HandleShowUsers(bank);
-                            break;
-                        case 4:
-                            HandleShowUserTranscations(bank);
-                            break;
-                        case 5:
-                            // Case 5 logs the user out, resetting them back into the login loop.
-                            return;
-                        default:
-                            break;
-                    }
-                    Helper_Methods.WaitForEnter();
+                    case 1:
+                        HandleCreateUser(bank);
+                        break;
+                    case 2:
+                        HandleUpdateRates(bank);
+                        break;
+                    case 3:
+                        HandleShowUsers(bank);
+                        break;
+                    case 4:
+                        HandleShowUserTranscations(bank);
+                        break;
+                    case 5:
+                        // Case 5 logs the user out, resetting them back into the login loop.
+                        return;
+                    default:
+                        break;
                 }
+                Helper_Methods.WaitForEnter();
             }
         }
         private static void HandleShowUsers(Bank bank)
@@ -100,9 +97,23 @@ namespace Byte_Squad_Bank.Modules
             //Albion
         }
 
-        private static void HandleUpdateRates(Admin admin, Bank bank)
+        private static void HandleUpdateRates(Bank bank)
         {
-            //Theodor
+            if (bank.CurrencyManagment.UpdateRates())
+            {
+                Console.WriteLine("--- Updated Exchange Rates to SEK ---");
+                Console.WriteLine($"SEK - {bank.CurrencyManagment.RatesToSEK[Currency.SEK.Code]}");
+                Console.WriteLine($"EURO - {bank.CurrencyManagment.RatesToSEK[Currency.EUR.Code]}");
+                Console.WriteLine($"USD - {bank.CurrencyManagment.RatesToSEK[Currency.USD.Code]}");
+            }
+            else
+            {
+                Console.WriteLine("Updating exchange rates through the API failed");
+                Console.WriteLine("Manually input the new exchange rates");
+                Console.WriteLine();
+                bank.CurrencyManagment.UpdateRate(Currency.EUR, Helper_Methods.ReadDecimal("Input the new exchange rate for EUR TO SEK: "));
+                bank.CurrencyManagment.UpdateRate(Currency.USD, Helper_Methods.ReadDecimal("Input the new exchange rate for USD TO SEK: "));
+            }
         }
 
         public static void HandleShowUserTranscations(Bank bank)
