@@ -115,6 +115,17 @@ namespace Byte_Squad_Bank.Modules
 
         public static void HandleTransferOwn(PrivateCustomer customer, Bank bank)
         {
+
+            List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
+            Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ta ut pengar ifrån?");
+
+            decimal Transfer = ChosenAccount.WithdrawTransfer();
+
+            Account ChosenAccount2 = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ge pengarna till?");
+
+            decimal ConTransfer = bank.CurrencyManagment.Convert(Transfer, ChosenAccount.Currency, ChosenAccount2.Currency);
+
+            ChosenAccount2.DepositTransfer(ConTransfer);
             //Felix
 
         }
@@ -223,6 +234,11 @@ namespace Byte_Squad_Bank.Modules
         // void
         public static void HandleDeposit(PrivateCustomer customer, Bank bank)
         {
+            List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
+            Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ge pengar till?");
+
+            ChosenAccount.Deposit();
+
             //Felix
         }
 
@@ -235,15 +251,10 @@ namespace Byte_Squad_Bank.Modules
         public static void HandleWithdraw(PrivateCustomer customer, Bank bank)
         {
             List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
-            Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ta ut pengar ifrån");
-            Console.WriteLine("Hur mycket vill du ta ut?");
-            decimal amount = Helper_Methods.ReadDecimal("Summa: ");
-            ChosenAccount.Withdraw(amount);
+            Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ta ut pengar ifrån?");
 
-            //Felix
-            //Visa konton
-            //Välj
-            //Hur mycket
+            ChosenAccount.Withdraw();
+
         }
 
         //The HandleAddAccount() method is used to choose what kind of account a user wants to create and then add the account to the users list of accounts.

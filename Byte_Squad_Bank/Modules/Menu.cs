@@ -253,41 +253,11 @@ namespace Byte_Squad_Bank.Modules
 
             //Theodor
 
-        public static void HandleDeposit(PrivateCustomer customer, Bank bank) 
-        {
-            List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
-            Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ge pengar till?");
+        
 
-            ChosenAccount.Deposit();
+        
 
-            //Felix
-        }
-
-        public static void HandleTransferOwn(PrivateCustomer customer, Bank bank)
-        {
-
-            List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
-            Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ta ut pengar ifrån?");
-            
-            decimal Transfer = ChosenAccount.WithdrawTransfer();
-            
-            Account ChosenAccount2 = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ge pengarna till?");
-
-            decimal ConTransfer = bank.CurrencyManagment.Convert(Transfer, ChosenAccount.Currency, ChosenAccount2.Currency);
-
-            ChosenAccount2.DepositTransfer(ConTransfer);
-            //Felix
-
-        }
-
-        public static void HandleWithdraw(PrivateCustomer customer, Bank bank)
-        {
-            List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
-            Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ta ut pengar ifrån?");
-
-            ChosenAccount.Withdraw();
-
-        }
+        
 
         public static void HandleAddAccount(PrivateCustomer customer, Bank bank) 
         {
