@@ -136,7 +136,6 @@ namespace Byte_Squad_Bank.Modules
             }
         }
 
-
         public static decimal TheRightAmountD(decimal AccountBalance) 
         {
 
@@ -202,11 +201,6 @@ namespace Byte_Squad_Bank.Modules
                 return amount;
 
             }
-
-
-
         }
-
-
     }
 }

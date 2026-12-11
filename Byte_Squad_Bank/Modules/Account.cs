@@ -28,6 +28,27 @@ namespace Byte_Squad_Bank.Modules
             
         }
 
+        public decimal WithdrawTransfer()
+        {
+
+            decimal amount = Helper_Methods.TheRightAmountD(Balance);
+
+            Balance = Balance - amount;
+
+            Console.WriteLine("Ditt nya salo: " + Balance);
+
+            return amount;
+        }
+
+        public void DepositTransfer(decimal amount)
+        {
+
+
+            Balance = Balance + amount;
+
+            Console.WriteLine("Ditt nya salo: " + Balance);
+
+        }
         public void Deposit()
         {
 
@@ -36,32 +57,6 @@ namespace Byte_Squad_Bank.Modules
             Balance = Balance + amount;
 
             Console.WriteLine("Ditt nya salo: " + Balance);
-
-        }
-
-        public int IntDoNotCrash()
-        {
-
-            string Input = Console.ReadLine();
-
-            bool Nummber;
-            int NewInt;
-            Nummber = int.TryParse(Input, out NewInt);
-
-            return NewInt;
-
-        }
-
-        public decimal DecimalDoNotCrash()
-        {
-
-            string Input = Console.ReadLine();
-
-            bool Nummber;
-            decimal NewDecimal;
-            Nummber = decimal.TryParse(Input, out NewDecimal);
-
-            return NewDecimal;
 
         }
 

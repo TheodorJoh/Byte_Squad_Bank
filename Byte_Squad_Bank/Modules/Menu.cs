@@ -2,8 +2,10 @@
 using System.Collections.Generic;
 using System.Diagnostics.Metrics;
 using System.Reflection;
+using System.Security.Cryptography.X509Certificates;
 using System.Security.Principal;
 using System.Text;
+using System.Xml.Linq;
 
 namespace Byte_Squad_Bank.Modules
 {
@@ -52,6 +54,8 @@ namespace Byte_Squad_Bank.Modules
                         HandleShowAccounts(customer, bank);
                         break;
                     case 2:
+                        HandleTransferOwn(customer, bank);
+
                         //TransferToAccount
                         break;
                     case 3:
@@ -70,7 +74,11 @@ namespace Byte_Squad_Bank.Modules
 
                         break;
                     case 6:
+
+                        HandleAddAccount(customer, bank);
+
                         //CreateAccunt()
+
                         break;
                     case 7:
                         //TakeLoan()
@@ -150,11 +158,6 @@ namespace Byte_Squad_Bank.Modules
         public static void HandleShowAccounts(PrivateCustomer customer, Bank bank)
         {
             bank.AccountManagement.ShowAccounts(customer);
-        }
-
-        public static void HandleTransferOwn(PrivateCustomer customer, Bank bank) {
-            //Felix
-
         }
 
         public static void HandleTransferTo(PrivateCustomer SenderCustomer, Bank bank)
@@ -253,36 +256,72 @@ namespace Byte_Squad_Bank.Modules
         public static void HandleDeposit(PrivateCustomer customer, Bank bank) 
         {
             List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
-            Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ta ut pengar ifrån");
+            Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ge pengar till?");
 
             ChosenAccount.Deposit();
 
             //Felix
         }
 
+        public static void HandleTransferOwn(PrivateCustomer customer, Bank bank)
+        {
+
+            List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
+            Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ta ut pengar ifrån?");
+            
+            decimal Transfer = ChosenAccount.WithdrawTransfer();
+            
+            Account ChosenAccount2 = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ge pengarna till?");
+
+            decimal ConTransfer = bank.CurrencyManagment.Convert(Transfer, ChosenAccount.Currency, ChosenAccount2.Currency);
+
+            ChosenAccount2.DepositTransfer(ConTransfer);
+            //Felix
+
+        }
+
         public static void HandleWithdraw(PrivateCustomer customer, Bank bank)
         {
             List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
-            Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ta ut pengar ifrån");
+            Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ta ut pengar ifrån?");
 
             ChosenAccount.Withdraw();
 
-            //Console.WriteLine("Hur mycket vill du ta ut?");
-            //decimal amount = Helper_Methods.ReadDecimal("Summa: ");
-            //ChosenAccount.Withdraw(amount);
-
-            //Felix
-            //Visa konton
-            //Välj
-            //Hur mycket
         }
 
         public static void HandleAddAccount(PrivateCustomer customer, Bank bank) 
-        { 
-            //Felix
-        
-        
-        
+        {
+
+            Console.WriteLine("Vad vill du att konto ska hetta? ");
+            string name = Console.ReadLine();
+
+
+            Console.WriteLine("Vilket konto vill du skapa: ");
+            Console.WriteLine("1. Privatkonto");
+            Console.WriteLine("2. Sparkonto");
+            
+            int choice = Helper_Methods.ReadInt("Vilket konto vill du skapa? ", 1, 2);
+            
+            Console.WriteLine(Currency.SEK.Code);
+            Console.WriteLine($"1 {Currency.SEK.Code}");
+            Console.WriteLine($"2 {Currency.USD.Code}");
+            Console.WriteLine($"3 {Currency.EUR.Code}");
+            
+            int choice2 = Helper_Methods.ReadInt("Vilken valuta vill du ha? ", 1, 3);
+
+            decimal interest = 1.05m;
+
+            switch (choice, choice2) 
+            { 
+            
+                case (1,1): bank.AccountManagement.AddCheckingAccount(customer, name, Currency.SEK); break;
+                case (1,2): bank.AccountManagement.AddCheckingAccount(customer, name, Currency.EUR); break;
+                case (1,3): bank.AccountManagement.AddCheckingAccount(customer, name, Currency.USD); break;
+                case (2,1): bank.AccountManagement.AddSavingsAccount(customer,"+ " + name, Currency.SEK, interest); break;
+                case (2,2): bank.AccountManagement.AddSavingsAccount(customer,"+ " + name, Currency.EUR, interest); break;
+                case (2,3): bank.AccountManagement.AddSavingsAccount(customer,"+ " + name, Currency.USD, interest); break;
+
+            }
         }
 
         public static void HandleTakeLoan(PrivateCustomer customer, Bank bank) { 
@@ -335,33 +374,6 @@ namespace Byte_Squad_Bank.Modules
 
         private static void HandleUpdateRates(Admin admin, Bank bank) { 
             //Theodor
-        }
-
-
-        public int IntDoNotCrash()
-        {
-
-            string Input = Console.ReadLine();
-
-            bool Nummber;
-            int NewInt;
-            Nummber = int.TryParse(Input, out NewInt);
-
-            return NewInt;
-
-        }
-
-        public decimal DecimalDoNotCrash()
-        {
-
-            string Input = Console.ReadLine();
-
-            bool Nummber;
-            decimal NewDecimal;
-            Nummber = decimal.TryParse(Input, out NewDecimal);
-
-            return NewDecimal;
-
         }
 
     }

@@ -17,50 +17,25 @@ namespace Byte_Squad_Bank.Modules
             CurrencyManagement = currencyManagement;
         }
 
-      
-        
-        
+
         public void AddCheckingAccount(PrivateCustomer customer, string name, Currency currency)
         {
-            CheckingsAccount NewAccount = new CheckingsAccount(name, currency, 0);
+
+            CheckingsAccount NewAccount = new CheckingsAccount(name, currency, 100); //Change balance back to 0 after testing is done // Theodor
             userAccounts[customer.UserID].Add(NewAccount);
+            // Create a new account
+            //Add new account to the customers list of accounts
         }
-
-
-        //public void creatNewAccount(Account konto)
-        //{
-        //    AccountList.Add(konto);
-        //}
-
-        //public void ShowAccount()
-        //{
-        //    Console.WriteLine("------ konton ------");
-        //    foreach (Account Item in AccountList)
-        //    {
-        //        Console.WriteLine($"{Item.Name} : {Item.Currency} : {Item.Balance}");
-        //    }
-        //}
-
-        //public void AddCheckingAccount(PrivateCustomer customer, string name, Currency currency)
-        //{
-        //    CheckingsAccount NewAccount = new CheckingsAccount(name, currency, 100); //Change balance back to 0 after testing is done // Theodor
-        //    userAccounts[customer.UserID].Add(NewAccount);
-        //    // Create a new account
-        //    //Add new account to the customers list of accounts
-        //}
 
         public void AddSavingsAccount(PrivateCustomer customer, string name, Currency currency, decimal interest)
         {
+            SavingsAccount NewAccount = new SavingsAccount(name, currency, 0, interest); //Change balance back to 0 after testing is done // Theodor
+            userAccounts[customer.UserID].Add(NewAccount);
+
             // Creat a new savingsaccount
             //Add new savingaccount to the customers list of accounts
         }
 
-        public void TransferOwn(Account fromAccount, Account toAccount, decimal amount)
-        {
-            //  Check that it is not the same account and that they have money
-
-            //Convert the currency with the help of CurrencyManagement.Convert(amount, fromAccount.Currency, toAccount.Currency)
-        }
 
         public List<Account> GetAccountsList(PrivateCustomer customer)
         {
