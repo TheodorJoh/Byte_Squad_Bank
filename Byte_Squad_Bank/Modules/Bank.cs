@@ -11,6 +11,8 @@ namespace Byte_Squad_Bank.Modules
         public AccountManagement AccountManagement { get; set; }
 
         public TransactionManagement TransactionManagement { get; set; }
+        // gör så att banken kan komma åt lånehatnteringen.
+        public LoanManagement LoanManagement { get; set; }
 
 
         public string BankName { get; set; }
@@ -19,7 +21,12 @@ namespace Byte_Squad_Bank.Modules
             BankName = Bankname;
             CurrencyManagment = new CurrencyManagment();
             AccountManagement = new AccountManagement(CurrencyManagment);
+            TransactionManagement = new TransactionManagement();
             UserManagement = new UserManagement(AccountManagement, TransactionManagement);
+            LoanManagement = new LoanManagement(CurrencyManagment, AccountManagement);
+
+            //skapar lånehateringen och ger den tillgång till valutaendringen.
+            LoanManagement = new LoanManagement(CurrencyManagment, AccountManagement);
 
             UserManagement.CreateUser("Anas", "1234", "Admin");
             UserManagement.CreateUser("Theodor", "1234", "Customer");

@@ -67,7 +67,7 @@ namespace Byte_Squad_Bank.Modules
                         //CreateAccunt()
                         break;
                     case 7:
-                        //TakeLoan()
+                        HandleTakeLoan(customer, bank);
                         break;
                     case 8:
                         //ShowTransactions()
@@ -271,9 +271,44 @@ namespace Byte_Squad_Bank.Modules
             //Vilken valuta ska kontot ha
         }
 
-        public static void HandleTakeLoan(PrivateCustomer customer, Bank bank) { 
+        public static void HandleTakeLoan(PrivateCustomer customer, Bank bank)
+        {
             //Albion
+
+            //hämtar kundens konton från gruppens befintliga kontohantering.
+            List<Account> accounts = bank.AccountManagement.GetAccountsList(customer);
+
+            if (accounts.Count == 0)
+            {
+                Console.WriteLine("Du har inga bankkonton.");
+                return;
+            }
+
+            Console.WriteLine("Välj vilket konto du vill få lånet insatt på:");
+
+            //går igenom kundens alla konton och ger varje konto ett nummer i menyn 
+            for (int i = 0; i < accounts.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {accounts[i].Name} - {accounts[i].Balance:N2} {accounts[i].Currency.Code}");
+            }
+
+            //använder vår hjälpmetod för att kontrollera att kunden väljer giltigt konto
+            int choice = Helper_Methods.ReadInt("Välj konto: ", 1, accounts.Count);
+
+            Account selectedAccount = accounts[choice - 1];
+
+            Console.Write("Hur mycket vill du låna i SEK? ");
+
+            //kontrollerar att kunden skriver ett giltigt belopp och sparar det i amount
+            if (!decimal.TryParse(Console.ReadLine(), out decimal amount))
+            {
+                Console.WriteLine("Ogiltigt belopp.");
+                return;
+            }
+
+            bank.LoanManagement.TakeLoan(customer, selectedAccount, amount);
         }
+        
 
         public static void HandleShowTransactions(PrivateCustomer customer) { 
             //Theodor

@@ -7,6 +7,7 @@ namespace Byte_Squad_Bank.Modules
     public class Run
     {
         private Bank Byte_Squad_Bank = new Bank("Byte_Squad_Bank");
+        
         public void run()
         {
             int FailedLogins = 0;
@@ -16,6 +17,7 @@ namespace Byte_Squad_Bank.Modules
             while (true)
             {
                 Console.Clear();
+                BankLogo.ShowLogo();
                 Console.WriteLine("Välkommen till Byte Squad Bank!!!");
                 Console.WriteLine();
                 Console.WriteLine("Skriv in dina inloggningsuppgifter för att logga in!");

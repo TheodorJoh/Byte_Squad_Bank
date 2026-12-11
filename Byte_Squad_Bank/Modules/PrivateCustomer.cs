@@ -13,8 +13,8 @@ namespace Byte_Squad_Bank.Modules
 
         }
 
-        // sparar kundens skuld när kunden tar lån
-        public decimal TotalDebt { get; set; }
+        //sparar kundens alla lån så vi kan räkna ut tidigare skulder.
+        public List<Loan> Loans { get; set; } = new List<Loan>();
 
     }
 }
