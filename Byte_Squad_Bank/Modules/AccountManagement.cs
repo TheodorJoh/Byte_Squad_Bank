@@ -8,7 +8,6 @@ namespace Byte_Squad_Bank.Modules
 {
     public class AccountManagement
     {
-        public UserManagement UserManagement;
         public CurrencyManagment CurrencyManagement;
 
         private Dictionary<int, List<Account>> userAccounts = new Dictionary<int, List<Account>>();

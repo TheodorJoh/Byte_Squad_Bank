@@ -10,34 +10,37 @@ namespace Byte_Squad_Bank.Modules
         public int SenderID;
         public string SenderUsername;
         public Account SenderAccount;
-        public decimal SenderAmount;
         public DateTime DateSent;
-        public Currency SenderCurrency;
         public int ReceiverID;
         public string ReceiverUsername;
         public Account ReceiverAccount;
-        public decimal ReceiverAmount;
+        public decimal Amount;
         public DateTime DateReceived;
-
-        public Currency ReceiverCurrency;
 
         public bool CompletedTransaction;
 
-        public Transaction(int transactionID, int senderID, string senderUsername, Account senderAccount, decimal senderAmount, Currency senderCurrency, int receiverID, string receiverUsername, Account receiverAccount, decimal receiverAmount, Currency receiverCurrency)
+        public Transaction(int transactionID, PrivateCustomer sender, PrivateCustomer receiver, Account from, Account to, decimal amount)
         {
-            transactionID = TransactionID;
-            SenderID = senderID;
-            SenderUsername = senderUsername;
-            SenderAccount = senderAccount;
-            SenderAmount = senderAmount;
+            TransactionID = transactionID;
+            SenderID = sender.UserID;
+            SenderUsername = sender.Username;
+            SenderAccount = from;
+            Amount = amount;
             DateSent = DateTime.Now;
-            ReceiverID = receiverID;
-            ReceiverUsername = receiverUsername;
-            ReceiverAccount = receiverAccount;
-            ReceiverAmount = receiverAmount;
-            SenderCurrency = senderCurrency;
-            ReceiverCurrency = senderCurrency;
+            ReceiverID = receiver.UserID;
+            ReceiverUsername = receiver.Username;
+            ReceiverAccount = to;
             CompletedTransaction = false;
+        }
+
+        public void Complete()
+        {
+            if( CompletedTransaction == false)
+            {
+                CompletedTransaction = true;
+                DateReceived = DateTime.Now;
+            }
+
         }
 
 
