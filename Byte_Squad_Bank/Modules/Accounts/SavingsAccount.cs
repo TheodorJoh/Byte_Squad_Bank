@@ -8,9 +8,12 @@ namespace Byte_Squad_Bank.Modules.Accounts
     {
         public decimal Interest { get; set; }
 
+        public DateTime LastInterestTime { get; set; }
+
         public SavingsAccount(string name, Currency currency, decimal balance, decimal interest) : base(name, currency, balance)
         {
             Interest = interest;
+            LastInterestTime = DateTime.Now;
         }
     }
 }

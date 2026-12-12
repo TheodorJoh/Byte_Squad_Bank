@@ -20,23 +20,6 @@ namespace Byte_Squad_Bank.Modules.Users
 
         public DateTime LockedOutTime { get; set; }
 
-        public void AddFailedPinAttempt()
-        {
-            FailedPinAttemps++;
-            if(FailedPinAttemps >= 3)
-            {
-                LockedOut = true;
-                LockedOutTime = DateTime.Now.AddMinutes(3);
-            }
-        }
-
-        public void ResetPinAttemps()
-        {
-            FailedPinAttemps = 0;
-            LockedOut = false;
-            LockedOutTime = DateTime.MinValue;
-        }
-
 
         // Konstruktorn används när en ny användare skapas.
         // Den tar emot ID och användarnamn och sparar dem i objektet.
@@ -54,6 +37,23 @@ namespace Byte_Squad_Bank.Modules.Users
         public void ChangeUsername(string newUsername)
         {
             Username = newUsername;
+        }
+
+        public void AddFailedPinAttempt()
+        {
+            FailedPinAttemps++;
+            if (FailedPinAttemps >= 3)
+            {
+                LockedOut = true;
+                LockedOutTime = DateTime.Now.AddMinutes(3);
+            }
+        }
+
+        public void ResetPinAttemps()
+        {
+            FailedPinAttemps = 0;
+            LockedOut = false;
+            LockedOutTime = DateTime.MinValue;
         }
     }
 }

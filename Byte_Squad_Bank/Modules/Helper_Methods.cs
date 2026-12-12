@@ -237,7 +237,11 @@ namespace Byte_Squad_Bank.Modules
 
                 decimal amount = Helper_Methods.ReadDecimal("Summa: ");
 
-
+                if(AccountBalance < amount)
+                {
+                    Console.WriteLine("Du har inte tillräckligt med pengar på konot");
+                    continue;
+                }
                 if (amount < 0)
                 {
                     Console.WriteLine("Kan inte ta ut ett negativt");

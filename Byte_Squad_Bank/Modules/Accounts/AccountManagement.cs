@@ -73,6 +73,28 @@ namespace Byte_Squad_Bank.Modules.Accounts
             return SenderAccounts[AccountChoice-1]; // -1 because the index of the list starts at 0 and the counter starts at 1.
         }
 
+        public void CheckInterest()
+        {
+            foreach(List<Account> accounts in userAccounts.Values)
+            {
+                foreach(Account account in accounts)
+                {
+                    if(account.GetType() == typeof(SavingsAccount))
+                    {
+                        SavingsAccount savingsAccount = (SavingsAccount)account;
+                        TimeSpan SinceLastInterestUpdate = DateTime.Now - savingsAccount.LastInterestTime;
+                        if(SinceLastInterestUpdate.TotalDays >= 30)
+                            {
+                                savingsAccount.Balance = savingsAccount.Balance * savingsAccount.Interest;
+                                savingsAccount.LastInterestTime = DateTime.Now;
+                            }
+                  
+                    }
+                }
+            }
+        }
+
+
         public void AddUserToAccountsList(int userID)
         {
             if(!userAccounts.ContainsKey(userID)) 

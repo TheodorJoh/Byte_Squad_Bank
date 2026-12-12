@@ -32,6 +32,7 @@ namespace Byte_Squad_Bank.Modules
             while (true)
             {
                 Console.Clear();
+                bank.AccountManagement.CheckInterest();
                 bank.TransactionManagement.CheckTransactionsTimer();
                 Console.WriteLine("1. Skapa ny användare");
                 Console.WriteLine("2. Uppdatera växelkursen");
@@ -182,9 +183,10 @@ namespace Byte_Squad_Bank.Modules
                 }
             }
 
-            if (customers.Count > 0)
+            if (customers.Count == 0)
             {
                 Console.WriteLine("Det finns inga kunder i systmet.");
+                return;
             }
             Console.WriteLine("--- Välj en kund ---");
             for (int i = 0; i < customers.Count; i++)

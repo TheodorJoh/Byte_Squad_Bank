@@ -121,7 +121,7 @@ namespace Byte_Squad_Bank.Modules
             {
                 foreach (Transaction transaction in CompletedTransactions)
                 {
-                    Console.WriteLine($"{transaction.DateReceived} {transaction.Amount} {transaction.SenderUsername} -> {transaction.ReceiverUsername}");
+                    Console.WriteLine($"{transaction.DateReceived} | {transaction.Amount} | {transaction.SenderUsername} -> {transaction.ReceiverUsername}");
                 }
             }
             Console.WriteLine();
@@ -134,7 +134,7 @@ namespace Byte_Squad_Bank.Modules
             {
                 foreach (Transaction transaction in PendingTransactions)
                 {
-                    Console.WriteLine($"{transaction.DateSent} {transaction.Amount} {transaction.SenderUsername} -> {transaction.ReceiverUsername}");
+                    Console.WriteLine($"{transaction.DateSent} | {transaction.Amount} | {transaction.SenderUsername} -> {transaction.ReceiverUsername}");
                 }
             }
         }

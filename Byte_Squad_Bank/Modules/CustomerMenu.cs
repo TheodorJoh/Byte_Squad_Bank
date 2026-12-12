@@ -39,6 +39,7 @@ namespace Byte_Squad_Bank.Modules
             while (true)
             {
                 Console.Clear();
+                bank.AccountManagement.CheckInterest();
                 bank.TransactionManagement.CheckTransactionsTimer();
                 Console.WriteLine("1. Visa konton och saldon");
                 Console.WriteLine("2. Gör en överföring mellan konton");
