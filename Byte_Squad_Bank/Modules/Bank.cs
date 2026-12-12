@@ -21,11 +21,10 @@ namespace Byte_Squad_Bank.Modules
         {
             BankName = Bankname;
             CurrencyManagment = new CurrencyManagment();
-            CurrencyManagment.UpdateRates();
+            CurrencyManagment.LoadRatesFromFile();
             TransactionManagement = new TransactionManagement(CurrencyManagment);
             AccountManagement = new AccountManagement(CurrencyManagment);
             UserManagement = new UserManagement(AccountManagement, TransactionManagement);
-            LoanManagement = new LoanManagement(CurrencyManagment, AccountManagement);
 
             //skapar lånehateringen och ger den tillgång till valutaendringen.
             LoanManagement = new LoanManagement(CurrencyManagment, AccountManagement);

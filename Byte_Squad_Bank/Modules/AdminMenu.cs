@@ -37,8 +37,9 @@ namespace Byte_Squad_Bank.Modules
                 Console.WriteLine("2. Uppdatera växelkursen");
                 Console.WriteLine("3. Visa alla användare");
                 Console.WriteLine("4. Visa en användares transaktioner");
-                Console.WriteLine("5. Logga ut");
-                menuChoice = Helper_Methods.ReadInt("Välj (1-5): ", 1, 5);
+                Console.WriteLine("5. Visa växelkurser");
+                Console.WriteLine("6. Logga ut");
+                menuChoice = Helper_Methods.ReadInt("Välj (1-6): ", 1, 6);
                 Console.WriteLine("");
                 //Calls the method that matches the users choice.
                 Console.Clear();
@@ -57,6 +58,9 @@ namespace Byte_Squad_Bank.Modules
                         HandleShowUserTranscations(bank);
                         break;
                     case 5:
+                        HandleShowRates(bank);
+                        break;
+                    case 6:
                         // Case 5 logs the user out, resetting them back into the login loop.
                         return;
                     default:
@@ -128,18 +132,34 @@ namespace Byte_Squad_Bank.Modules
         {
             if (bank.CurrencyManagment.UpdateRates())
             {
-                Console.WriteLine("--- Updated Exchange Rates to SEK ---");
+                Console.WriteLine("--- Updaterade växelkurser (till SEK) ---");
                 Console.WriteLine($"SEK - {bank.CurrencyManagment.RatesToSEK[Currency.SEK.Code]}");
                 Console.WriteLine($"EURO - {bank.CurrencyManagment.RatesToSEK[Currency.EUR.Code]}");
                 Console.WriteLine($"USD - {bank.CurrencyManagment.RatesToSEK[Currency.USD.Code]}");
             }
             else
             {
-                Console.WriteLine("Updating exchange rates through the API failed");
-                Console.WriteLine("Manually input the new exchange rates");
+                Console.WriteLine("Updatering av växelkurser gick fel på grund av API");
+                Console.WriteLine("Skriv in växelkurserna manuellt");
                 Console.WriteLine();
                 bank.CurrencyManagment.UpdateRate(Currency.EUR, Helper_Methods.ReadDecimal("Input the new exchange rate for EUR TO SEK: "));
                 bank.CurrencyManagment.UpdateRate(Currency.USD, Helper_Methods.ReadDecimal("Input the new exchange rate for USD TO SEK: "));
+            }
+        }
+
+        public static void HandleShowRates(Bank bank)
+        {
+            Console.WriteLine("--- Växelkurser (till SEK)---");
+            Console.WriteLine($"SEK - {bank.CurrencyManagment.RatesToSEK[Currency.SEK.Code]}");
+            Console.WriteLine($"EURO - {bank.CurrencyManagment.RatesToSEK[Currency.EUR.Code]}");
+            Console.WriteLine($"USD - {bank.CurrencyManagment.RatesToSEK[Currency.USD.Code]}");
+            if(bank.CurrencyManagment.LastRateUpdate == DateTime.MinValue)
+            {
+                Console.WriteLine("Växelkursen har aldrig blivit uppdaterad");
+            }
+            else
+            {
+                Console.WriteLine($"Senast uppdaterade: {bank.CurrencyManagment.LastRateUpdate.ToString()} ");
             }
         }
 

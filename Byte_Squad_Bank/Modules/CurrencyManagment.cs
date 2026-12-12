@@ -23,7 +23,60 @@ namespace Byte_Squad_Bank.Modules
             {Currency.EUR.Code, 11m},
         };
 
+        private const string RateUpdateFile = "last_rate_update.txt";
+
         public DateTime LastRateUpdate { get; set; } = DateTime.MinValue;
+
+        public void LoadRatesFromFile()
+        {
+            try
+            {
+                if (!File.Exists(RateUpdateFile))
+                {
+                    LastRateUpdate = DateTime.MinValue;
+                    return;
+                }
+
+                string[] FileLines = File.ReadAllLines(RateUpdateFile);
+                if (FileLines.Length == 0)
+                {
+                    LastRateUpdate = DateTime.MinValue;
+                    return;
+                }
+
+                LastRateUpdate = DateTime.Parse(FileLines[0]);
+
+                for (int i = 1; i < FileLines.Length; i++)
+                {
+                    string[] CurrencyParts = FileLines[i].Split(',');
+                    if (CurrencyParts.Length == 2 && decimal.TryParse(CurrencyParts[1], out decimal rate))
+                    {
+                        RatesToSEK[CurrencyParts[0]] = rate;
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                LastRateUpdate = DateTime.MinValue;
+            }
+        }
+
+        public void SaveRatesToFile()
+        {
+            try
+            {
+                List<string> FileLines = new List<string>();
+                FileLines.Add(LastRateUpdate.ToString());
+
+                foreach (var currency in RatesToSEK)
+                {
+                    FileLines.Add($"{currency.Key},{currency.Value}");
+                }
+
+                File.WriteAllLines(RateUpdateFile, FileLines);
+            }
+            catch (Exception) { }
+        }
 
         //The Convert() method is used to convert one currency to another.
         //Parameters:
@@ -48,6 +101,7 @@ namespace Byte_Squad_Bank.Modules
         {
             RatesToSEK[currency.Code] = Rate;
             LastRateUpdate = DateTime.Now;
+            SaveRatesToFile();
         }
         //The UpdateRates() method is used to update the exchanges rates automatically through an API
         //No parameters
@@ -91,6 +145,7 @@ namespace Byte_Squad_Bank.Modules
                     RatesToSEK[pair.Key] = pair.Value;
                 }
                 LastRateUpdate = DateTime.Now;
+                SaveRatesToFile();
                 return true;
             }
             catch (Exception) { return false; }
