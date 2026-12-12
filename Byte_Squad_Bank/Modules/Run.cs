@@ -1,9 +1,16 @@
-﻿using System;
+﻿using Byte_Squad_Bank.Modules.Users;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Byte_Squad_Bank.Modules
 {
+    //Run class 
+    //This the the class where all the code is executed.
+    //The class only has one method which is the run() method which runs everything.
+
+    //The class also has a login lockout that make it so that a user it locked out if they type their pincode or username wrong three times for 3 minutes.
+
     public class Run
     {
         private Bank Byte_Squad_Bank = new Bank("Byte_Squad_Bank");
@@ -23,9 +30,9 @@ namespace Byte_Squad_Bank.Modules
                     TimeSpan RemainingTime = BankFailedLoginTimeout - DateTime.Now;
                     Console.WriteLine($"Du är utelåst i {RemainingTime.Minutes} minuter och {RemainingTime.Seconds} sekunder");
                     Helper_Methods.WaitForEnter();
+                    Console.Clear();
                     continue;
                 }
-                Console.WriteLine("Välkommen till Byte Squad Bank!!!");
                 Console.WriteLine();
                 Console.WriteLine("Skriv in dina inloggningsuppgifter för att logga in!");
                 while (true)
@@ -57,11 +64,17 @@ namespace Byte_Squad_Bank.Modules
                         FailedLogins = 0;
                         if (LoggedInUser.GetType() == typeof(Admin))
                         {
-                            Menu.ShowAdminMenu((Admin)LoggedInUser, Byte_Squad_Bank);
+                            TimeSpan TimeSinceLastUpdate = DateTime.Now - Byte_Squad_Bank.CurrencyManagment.LastRateUpdate;
+                            if(TimeSinceLastUpdate.TotalDays >= 1)
+                            {
+                                Console.WriteLine($"Växelkursen behöver uppdateras! Den uppdaterades senast {TimeSinceLastUpdate.Days} dagar och {TimeSinceLastUpdate.Hours}");
+                                Helper_Methods.WaitForEnter();
+                            }
+                            AdminMenu.ShowAdminMenu((Admin)LoggedInUser, Byte_Squad_Bank);
                         }
                         if (LoggedInUser.GetType() == typeof(PrivateCustomer))
                         {
-                            Menu.ShowCustomerMenu((PrivateCustomer)LoggedInUser, Byte_Squad_Bank);
+                            CustomerMenu.ShowCustomerMenu((PrivateCustomer)LoggedInUser, Byte_Squad_Bank);
                         }
               
                         break;
@@ -75,6 +88,8 @@ namespace Byte_Squad_Bank.Modules
                         break;
                     }
                     Helper_Methods.WaitForEnter();
+                    Console.Clear();
+                    BankLogo.ShowLogo();
 
                 }
             }

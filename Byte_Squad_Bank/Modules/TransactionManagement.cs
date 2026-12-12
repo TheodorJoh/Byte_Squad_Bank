@@ -1,11 +1,26 @@
-﻿using System;
+﻿using Byte_Squad_Bank.Modules.Accounts;
+using Byte_Squad_Bank.Modules.Users;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Byte_Squad_Bank.Modules
 {
+    // TransactionManagement class
+    //This is where all the methods that handles transactions are located.
+    // This class stores CompletdTransactions in a dictionary where a users ID is used as the key and a list of transactions as the value.
+    // This class stores PendingTransactions in a Queue of transactions.
+    // Methods:
+    // AddUserToTransactionList()
+    // GetCompletedTransactionsList()
+    // GetPendingsTransactionsList()
+    // CreateTransfer()
+    // ShowTransactions()
+    // CompletePendingTransactions()
+    // CheckTransactionsTimer()
     public class TransactionManagement
     {
+        //Used to set the transaction id.
         private int NextTransactionID = 1;
 
         private CurrencyManagment currencyManagment;
@@ -13,6 +28,7 @@ namespace Byte_Squad_Bank.Modules
         public Dictionary<int, List<Transaction>> CompletedTransactions = new Dictionary<int, List<Transaction>>();
         public Queue<Transaction> PendingTransactions = new Queue<Transaction>();
 
+        //Used for checking if it has been 15 minutes yet. 
         private DateTime lastTimeCheck;
 
         public TransactionManagement(CurrencyManagment currencyManagment)
@@ -21,6 +37,11 @@ namespace Byte_Squad_Bank.Modules
             lastTimeCheck = DateTime.Now;
         }
 
+        //The AddUserToTransactionList method is used to add a user to the CompletedTransactions dictionary.
+        //Parameters:
+        // userID stands for the usersID and is used to connect to the userId with a new list of transactions.
+        // Returns:
+        // void
         public void AddUserToTransactionList(int userID)
         {
             if (!CompletedTransactions.ContainsKey(userID))
@@ -29,10 +50,22 @@ namespace Byte_Squad_Bank.Modules
             }
         }
 
+        //The GetCompletedTransactionsList() method is used for returning the completd transactions list.
+        //Parameters:
+        // customer stands for a custmer that we are going to get the completed transactions list for.
+        // Returns:
+        // A list of completed transactions.
+
         public List<Transaction> GetCompletedTransactionsList(PrivateCustomer customer)
         {
             return CompletedTransactions[customer.UserID];
         }
+
+        //The GetPendingTransactionsList() method is used for returning the pending transactions list.
+        //Parameters:
+        // customer stands for a custmer that we are going to get the pending transactions list for.
+        // Returns:
+        // A list of pending transactions.
 
         public List<Transaction> GetPendingTransactionsList(PrivateCustomer customer)
         {
@@ -46,6 +79,13 @@ namespace Byte_Squad_Bank.Modules
             }
             return UserPendingTransactions;
         }
+
+        //The CreateTransfer() method is used for creating a transfer and adding it to the pending transactions queue.
+        //The method automatically withdraw the amount sent from the sender and will deposit the amount to the receiver when the transfers get completed every 15 minutes.
+        //Parameters:
+        // customer stands for a custmer that we going to get the completed transactions list for.
+        // Returns:
+        // void
 
         public void CreateTransfer(PrivateCustomer sender, PrivateCustomer receiver, Account from, Account to, decimal amount)
         {
@@ -61,6 +101,12 @@ namespace Byte_Squad_Bank.Modules
 
             PendingTransactions.Enqueue(transaction);
         }
+
+        //The ShowTransactions() method prints both the completed and pending transactions for a choosen user.
+        //Parameters:
+        // customer stands for a custmer that we going to be printing the lists for.
+        // Returns:
+        // void
 
         public void ShowTransactions(PrivateCustomer customer)
         {
@@ -93,6 +139,10 @@ namespace Byte_Squad_Bank.Modules
             }
         }
 
+        //The CompletePendingTransactions() method completes all the pending transactions and puts them in the completed transactions list.
+        //No parameters.
+        // Returns:
+        // void
         public void CompletePendingTransactions()
         {
             int count = PendingTransactions.Count;
@@ -113,6 +163,10 @@ namespace Byte_Squad_Bank.Modules
             }
         }
 
+        //The CheckTransactionsTimer() method is used to check the 15 minute intervals for completing pending transactions.
+        //No paramters
+        // Returns:
+        // void
         public void CheckTransactionsTimer()
         {
             if((DateTime.Now - lastTimeCheck).TotalMinutes >= 15)

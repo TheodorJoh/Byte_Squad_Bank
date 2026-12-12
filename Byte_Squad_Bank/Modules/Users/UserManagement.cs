@@ -1,8 +1,9 @@
-﻿using System;
+﻿using Byte_Squad_Bank.Modules.Accounts;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Byte_Squad_Bank.Modules
+namespace Byte_Squad_Bank.Modules.Users
 {
     public class UserManagement
     {

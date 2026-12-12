@@ -8,6 +8,7 @@ namespace Byte_Squad_Bank
         {
             Run App = new Run();
             App.run();
+
         }
     }
 }

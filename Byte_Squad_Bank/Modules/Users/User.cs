@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Byte_Squad_Bank.Modules
+namespace Byte_Squad_Bank.Modules.Users
 {
     // this is the baseclass that every user inherit.
     // we use abstract to create multiple different types of users that inherit from User class
@@ -26,7 +26,7 @@ namespace Byte_Squad_Bank.Modules
             if(FailedPinAttemps >= 3)
             {
                 LockedOut = true;
-                LockedOutTime = DateTime.Now;
+                LockedOutTime = DateTime.Now.AddMinutes(3);
             }
         }
 
