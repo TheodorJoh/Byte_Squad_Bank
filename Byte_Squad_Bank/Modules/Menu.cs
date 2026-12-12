@@ -86,10 +86,11 @@ namespace Byte_Squad_Bank.Modules
                 Console.WriteLine("2. Uppdatera växelkursen");
                 Console.WriteLine("3. Visa alla användare");
                 Console.WriteLine("4. Visa en användares transaktioner");
-                Console.WriteLine("4. Logga ut");
+                Console.WriteLine("5. Ändra användarnamn");
+                Console.WriteLine("6. Logga ut");
                 while (true)
                 {
-                    menuChoice = Helper_Methods.ReadInt("Välj (1-5): ", 1, 5);
+                    menuChoice = Helper_Methods.ReadInt("Välj (1-6): ", 1, 6);
                     Console.WriteLine("");
                     //Calls the method that matches the users choice.
                     Console.Clear();
@@ -108,6 +109,9 @@ namespace Byte_Squad_Bank.Modules
                             HandleShowUserTranscations(bank);
                             break;
                         case 5:
+                            HandleChangeUsername(bank);
+                            break;
+                        case 6:
                             //Logout()
                             return;
                         default:
@@ -323,8 +327,26 @@ namespace Byte_Squad_Bank.Modules
                 Console.WriteLine("Kunde inte skapa användaren.");
         }
 
-        private static void HandleChangeUsername(Bank bank) { 
+        private static void HandleChangeUsername(Bank bank) {
             //Albion
+            bank.UserManagement.ShowUsers();
+
+            int userID = Helper_Methods.ReadInt("Ange användarens ID: ");
+
+            Console.Write("Ange nytt användarnamn: ");
+            string newUsername = Console.ReadLine() ?? "";
+
+            bool success = bank.UserManagement.ChangeUsername(userID, newUsername);
+
+            if (success)
+            {
+                Console.WriteLine("Användarnamnet har ändrats!");
+            }
+
+            else
+            {
+                Console.WriteLine("kunde inte ändra användarnamn!");  
+            }
         }
 
         private static void HandleUpdateRates(Admin admin, Bank bank) { 

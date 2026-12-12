@@ -4,11 +4,11 @@ using System.Text;
 
 namespace Byte_Squad_Bank.Modules
 {
-    // Detta är basklassen för alla användare i banken.
-    // Vi använder abstract eftersom vi ska skapa olika typer av användare som ärver från User.
+    // this is the baseclass that every user inherit.
+    // we use abstract to create multiple different types of users that inherit from User class
     public abstract class User
     {
-        // Varje användare har ett eget ID och användarnamn.
+        // every user has their own Username, ID and pin.
         public int UserID { get; set; }
         public string Username { get; set; }
 
@@ -38,8 +38,8 @@ namespace Byte_Squad_Bank.Modules
         }
 
 
-        // Konstruktorn används när en ny användare skapas.
-        // Den tar emot ID och användarnamn och sparar dem i objektet.
+        //The constructor for creating a user is used when a new user is made so every user gets ID, Username and pincode
+        //The construct takes the ID and username and saves them inside the object
         public User(int userID, string username, string pincode)
         {
             UserID = userID;
@@ -49,8 +49,8 @@ namespace Byte_Squad_Bank.Modules
             LockedOut = false;
         }
 
-        // Metoden ändrar användarens nuvarande användarnamn till ett nytt.
-        // Den kan användas av UserManagement när vi vill uppdatera en användare.
+        // this method changes the users current username to a new one.
+        // it can be used by usermanagement whenever we want to uppdate a user
         public void ChangeUsername(string newUsername)
         {
             Username = newUsername;

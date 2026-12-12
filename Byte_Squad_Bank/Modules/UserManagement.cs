@@ -6,6 +6,7 @@ namespace Byte_Squad_Bank.Modules
 {
     public class UserManagement
     {
+        //creates a new private list of users, a private accountmanagement class and transaction class.
         private List<User> users = new List<User>();
 
         private AccountManagement accountManagement;
@@ -41,6 +42,8 @@ namespace Byte_Squad_Bank.Modules
             }
             return false;
         }
+        
+        // checks if the username has any space, if the pincode has any null space, and if the pincode lenght matches the length of 4 
         public User? CreateUser(string username, string pincode, string role)
         {
             if (string.IsNullOrWhiteSpace(username) || !Helper_Methods.NoSpacesAndNull(pincode) || pincode.Length != 4 )
@@ -50,7 +53,7 @@ namespace Byte_Squad_Bank.Modules
 
             username = username.Trim();
 
-            // kollar så att användarnamnet inte redan finns
+            // checks if the username already exists.
             foreach (User existingUser in users)
             {
                 if (existingUser.Username.Equals(username,
@@ -62,7 +65,7 @@ namespace Byte_Squad_Bank.Modules
 
             User user;
 
-            // Skapar rätt användartyp.
+            // creates the right usertypes.  
             if (role == "Customer")
             {
                 user = new PrivateCustomer(nextUserID, username, pincode);
@@ -76,7 +79,7 @@ namespace Byte_Squad_Bank.Modules
                 return null;
             }
 
-            // Sparar användaren och ökar ID till nästa gång.
+            // saves the user and att the same time when a user is created adds a +1 to the ID.
             users.Add(user);
             nextUserID++;
 
@@ -90,7 +93,7 @@ namespace Byte_Squad_Bank.Modules
             return user;
         }
 
-        // Visar alla användare i listan.
+        // shows every user in the list
         public void ShowUsers()
         {
             Console.WriteLine("\n Alla användare");
@@ -112,7 +115,7 @@ namespace Byte_Squad_Bank.Modules
             }
             return null;
         }
-        // ändrar användarnamnet för en användare
+        // Changes username, extra measures is taken when using isnullorwhitespace to check if there are any spaces.
         public bool ChangeUsername(int userID, string newUsername)
         {
             if (string.IsNullOrWhiteSpace(newUsername))
@@ -122,7 +125,9 @@ namespace Byte_Squad_Bank.Modules
 
             newUsername = newUsername.Trim();
 
-            // Kontrollerar så att ingen annan har samma namn
+            // Loops and checks if another user has same Username,
+            // string comparison helps with checking if the letters are spelt in the same exact way,
+            // ordinalignorecase ensures that it does not destinguish between upper or lowercase.
             foreach (User user in users)
             {
                 if (user.UserID != userID &&
@@ -133,7 +138,7 @@ namespace Byte_Squad_Bank.Modules
                 }
             }
 
-            // letar efter användaren med rätt id
+            // Loops and checks if user ID is True if not return False 
             foreach (User user in users)
             {
                 if (user.UserID == userID)
