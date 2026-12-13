@@ -126,6 +126,7 @@ namespace Byte_Squad_Bank.Modules
             decimal ConTransfer = bank.CurrencyManagment.Convert(Transfer, ChosenAccount.Currency, ChosenAccount2.Currency);
 
             ChosenAccount2.DepositTransfer(ConTransfer);
+            bank.TransactionManagement.CreateTransfer(customer, customer, ChosenAccount, ChosenAccount2, ConTransfer);
             //Felix
 
         }
@@ -237,7 +238,7 @@ namespace Byte_Squad_Bank.Modules
             List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
             Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ge pengar till?");
 
-            ChosenAccount.Deposit();
+            bank.TransactionManagement.CreateTransfer(null, customer, null, ChosenAccount, ChosenAccount.Deposit());
 
             //Felix
         }
@@ -253,8 +254,8 @@ namespace Byte_Squad_Bank.Modules
             List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
             Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ta ut pengar ifrån?");
 
-            ChosenAccount.Withdraw();
 
+            bank.TransactionManagement.CreateTransfer(customer, null, ChosenAccount, null, ChosenAccount.Withdraw());
         }
 
         //The HandleAddAccount() method is used to choose what kind of account a user wants to create and then add the account to the users list of accounts.

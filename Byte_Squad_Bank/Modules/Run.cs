@@ -13,14 +13,15 @@ namespace Byte_Squad_Bank.Modules
 
     public class Run
     {
+        private int FailedLogins = 0;
+        private DateTime BankFailedLoginTimeout = DateTime.MinValue;
+        private string enteredUsername = "";
+        private string enteredPinCode = "";
         private Bank Byte_Squad_Bank = new Bank("Byte_Squad_Bank");
         
         public void run()
         {
-            int FailedLogins = 0;
-            DateTime BankFailedLoginTimeout = DateTime.MinValue;
-            string enteredUsername;
-            string enteredPinCode;
+            
             while (true)
             {
                 Console.Clear();

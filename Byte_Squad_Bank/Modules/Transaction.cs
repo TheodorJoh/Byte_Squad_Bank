@@ -40,14 +40,33 @@ namespace Byte_Squad_Bank.Modules
         public Transaction(int transactionID, PrivateCustomer sender, PrivateCustomer receiver, Account from, Account to, decimal amount)
         {
             TransactionID = transactionID;
-            SenderID = sender.UserID;
-            SenderUsername = sender.Username;
+
+            if (sender != null)
+            {
+                SenderID = sender.UserID;
+                SenderUsername = sender.Username;
+            }
+            else
+            {
+                SenderID = 0;
+                SenderUsername = "";
+            }
+
+            if (receiver != null)
+            {
+                ReceiverID = receiver.UserID;
+                ReceiverUsername = receiver.Username;
+            }
+            else
+            {
+                ReceiverID = 0;
+                ReceiverUsername = "";
+            }
+
             SenderAccount = from;
+            ReceiverAccount = to;
             Amount = amount;
             DateSent = DateTime.Now;
-            ReceiverID = receiver.UserID;
-            ReceiverUsername = receiver.Username;
-            ReceiverAccount = to;
             CompletedTransaction = false;
         }
         //Complete() This method is used to complete a transaction through changed its CompletedTransaction boolean to true and setting its recieved date to now.

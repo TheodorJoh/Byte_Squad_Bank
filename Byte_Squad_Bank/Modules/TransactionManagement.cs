@@ -2,6 +2,7 @@
 using Byte_Squad_Bank.Modules.Users;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Text;
 
 namespace Byte_Squad_Bank.Modules
@@ -89,17 +90,41 @@ namespace Byte_Squad_Bank.Modules
 
         public void CreateTransfer(PrivateCustomer sender, PrivateCustomer receiver, Account from, Account to, decimal amount)
         {
-            if (from.Balance < amount)
+            // Checks so that the account has enough money to send. Also checks so that it is not null first.
+            if (from != null && from.Balance < amount)
             {
                 Console.WriteLine("Du har inte tillräckligt med pengar");
                 return;
             }
 
-            from.Balance -= amount;
+            // If the account is not null then withdraw the money from the sender.
+            if (from != null)
+            {
+                from.Balance -= amount;
+            }
 
+            // Create the transaction
             Transaction transaction = new Transaction(NextTransactionID++, sender, receiver, from, to, amount);
 
-            PendingTransactions.Enqueue(transaction);
+            // If a user is trying to send to one of their account or withdrawing or depositing.
+            if (sender == null || receiver == null || sender.UserID == receiver.UserID)
+            {
+                transaction.Complete();
+
+                if (transaction.SenderID != 0)
+                {
+                    CompletedTransactions[transaction.SenderID].Add(transaction);
+                }
+                if (transaction.ReceiverID != 0 && transaction.ReceiverID != transaction.SenderID)
+                {
+                    CompletedTransactions[transaction.ReceiverID].Add(transaction);
+                }
+            }
+            else
+            {
+                // Otherwise it is a transaction to another customer.
+                PendingTransactions.Enqueue(transaction);
+            }
         }
 
         //The ShowTransactions() method prints both the completed and pending transactions for a choosen user.
@@ -121,7 +146,35 @@ namespace Byte_Squad_Bank.Modules
             {
                 foreach (Transaction transaction in CompletedTransactions)
                 {
-                    Console.WriteLine($"{transaction.DateReceived} {transaction.Amount} {transaction.SenderUsername} -> {transaction.ReceiverUsername}");
+                    //Withdraw
+                    if(transaction.ReceiverID == 0)
+                    {
+                        Console.WriteLine($"{transaction.DateSent} | Withdrew {transaction.Amount} {transaction.SenderAccount.Currency.Code} from {transaction.SenderAccount.Name}");
+                    }
+                    //Deposit
+                    else if(transaction.SenderID == 0)
+                    {
+                        Console.WriteLine($"{transaction.DateSent} | Deposited {transaction.Amount} {transaction.ReceiverAccount.Currency.Code} into {transaction.ReceiverAccount.Name}");
+                    }
+                    //Transfer between accounts
+                    else if(transaction.SenderID == transaction.ReceiverID)
+                    {
+                        Console.WriteLine($"{transaction.DateSent} | Sent {transaction.Amount} {transaction.SenderAccount.Currency.Code}  from {transaction.SenderAccount.Name} to {transaction.ReceiverAccount.Name}");
+                    }
+                    else
+                    {
+                        //Transfer between customers
+                        //Sender perspective
+                        if (customer.UserID == transaction.SenderID)
+                        {
+                            Console.WriteLine($"{transaction.DateSent} | {transaction.SenderUsername} sent {transaction.Amount} {transaction.SenderAccount.Currency.Code} to {transaction.ReceiverUsername}");
+                        }
+                        else
+                        //Receiver perspective
+                        {
+                            Console.WriteLine($"{transaction.DateReceived} | {transaction.SenderUsername} sent {transaction.Amount} {transaction.SenderAccount.Currency.Code} {transaction.SenderAccount.Currency.Code} to {transaction.ReceiverUsername}");
+                        }
+                    }
                 }
             }
             Console.WriteLine();
@@ -134,7 +187,7 @@ namespace Byte_Squad_Bank.Modules
             {
                 foreach (Transaction transaction in PendingTransactions)
                 {
-                    Console.WriteLine($"{transaction.DateSent} {transaction.Amount} {transaction.SenderUsername} -> {transaction.ReceiverUsername}");
+                    Console.WriteLine($"{transaction.DateSent} | {transaction.SenderUsername} sent {transaction.Amount} to {transaction.ReceiverUsername}");
                 }
             }
         }

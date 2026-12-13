@@ -18,7 +18,7 @@ namespace Byte_Squad_Bank.Modules.Accounts
             Balance = balance;
         }
 
-        public void Withdraw()
+        public decimal Withdraw()
         {
             
            decimal amount = Helper_Methods.TheRightAmountD(Balance);
@@ -26,6 +26,8 @@ namespace Byte_Squad_Bank.Modules.Accounts
             Balance = Balance - amount;
 
             Console.WriteLine("Ditt nya salo: " + Balance);   
+
+            return amount;
             
         }
 
@@ -50,7 +52,7 @@ namespace Byte_Squad_Bank.Modules.Accounts
             Console.WriteLine("Ditt nya salo: " + Balance);
 
         }
-        public void Deposit()
+        public decimal Deposit()
         {
 
             decimal amount = Helper_Methods.TheRightAmountW(Balance);
@@ -58,6 +60,8 @@ namespace Byte_Squad_Bank.Modules.Accounts
             Balance = Balance + amount;
 
             Console.WriteLine("Ditt nya salo: " + Balance);
+
+            return amount;
 
         }
 
