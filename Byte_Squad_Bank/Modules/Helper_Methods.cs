@@ -182,6 +182,12 @@ namespace Byte_Squad_Bank.Modules
 
             }
         }
+        //The different type of TheRightAmount methods is used for the different types of deposits and withdrawals,
+        //with one they are used with can be determined with the last letter of the method name. 
+
+        //TheRightAmountD also checks if the user has money on any of their accounts.
+        //If they don't they will get a message and be asked to come back when they have money.
+        //It also has other safety checks like if the user is asking to take out a negative.
 
         public static decimal TheRightAmountD(decimal AccountBalance) 
         {

@@ -18,6 +18,7 @@ namespace Byte_Squad_Bank.Modules.Accounts
             Balance = balance;
         }
 
+        //This method is used in the HandelWithdrew method and its purpose is to take money from one account.
         public decimal Withdraw()
         {
             
@@ -30,7 +31,8 @@ namespace Byte_Squad_Bank.Modules.Accounts
             return amount;
             
         }
-
+        //WithdrewTransfer and DepositTransfer is based on the other deposit and withdrawal method but change,
+        //so it can transfer to the users different accounts. 
         public decimal WithdrawTransfer()
         {
 
@@ -42,6 +44,9 @@ namespace Byte_Squad_Bank.Modules.Accounts
 
             return amount;
         }
+        //Deposit is a method that only adds money to an account. 
+
+        //Most of these take help of different versions of the right amount methods.
 
         public void DepositTransfer(decimal amount)
         {
