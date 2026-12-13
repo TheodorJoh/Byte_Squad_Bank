@@ -113,16 +113,19 @@ namespace Byte_Squad_Bank.Modules
         // Returns:
         // void
 
-        public static void HandleTransferOwn(PrivateCustomer customer, Bank bank)
+        private static void HandleTransferOwn(PrivateCustomer customer, Bank bank)
         {
 
             List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
             Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ta ut pengar ifrån?");
 
             decimal Transfer = ChosenAccount.WithdrawTransfer();
-
+            if(Transfer == 0)
+            {
+                return;
+            }
             Account ChosenAccount2 = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ge pengarna till?");
-
+            
             decimal ConTransfer = bank.CurrencyManagment.Convert(Transfer, ChosenAccount.Currency, ChosenAccount2.Currency);
 
             ChosenAccount2.DepositTransfer(ConTransfer);
@@ -137,7 +140,7 @@ namespace Byte_Squad_Bank.Modules
         // bank stands for the bank object which is used because it holds all of the methods of AccountManagement through its dependency.
         // Returns:
         // void
-        public static void HandleTransferTo(PrivateCustomer SenderCustomer, Bank bank)
+        private static void HandleTransferTo(PrivateCustomer SenderCustomer, Bank bank)
         {
             Account FromAccount;
             User ReceivingCustomer;
@@ -254,7 +257,10 @@ namespace Byte_Squad_Bank.Modules
             List<Account> userAccounts = bank.AccountManagement.GetAccountsList((PrivateCustomer)customer);
             Account ChosenAccount = bank.AccountManagement.ChooseAnAccount(customer, "Vilket konto vill du ta ut pengar ifrån?");
 
-
+            if (!Helper_Methods.CheckPincode(customer))
+            {
+                return;
+            }
             bank.TransactionManagement.CreateTransfer(customer, null, ChosenAccount, null, ChosenAccount.Withdraw());
         }
 

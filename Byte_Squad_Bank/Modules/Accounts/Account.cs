@@ -38,6 +38,11 @@ namespace Byte_Squad_Bank.Modules.Accounts
 
             decimal amount = Helper_Methods.TheRightAmountD(Balance);
 
+            if(amount == 0)
+            {
+                return 0;
+            }
+
             Balance = Balance - amount;
 
             Console.WriteLine("Ditt nya salo: " + Balance);
