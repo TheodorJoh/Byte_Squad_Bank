@@ -111,40 +111,56 @@ namespace Byte_Squad_Bank.Modules
         {
             try
             {
+                //Skapar en client
                 using HttpClient client = new HttpClient();
+                //Får 10 sekunder på sig
                 client.Timeout = TimeSpan.FromSeconds(10);
+
+                // Hämtar kurserna med kronor som bas
                 string json = client.GetStringAsync("https://open.er-api.com/v6/latest/SEK")
                                     .GetAwaiter().GetResult();
-
+                // Gör om texten till ett objekt
                 using JsonDocument document = JsonDocument.Parse(json);
                 JsonElement root = document.RootElement;
 
+                //Api skickar antingen skickar success under result om allt gick bra.
                 if (root.GetProperty("result").GetString() != "success")
                 {
+                    //Annars fail
                     return false;
                 }
+                //Hur mycket man får för en krona
                 JsonElement rates = root.GetProperty("rates");
 
+                //Skapar temp dictionary som nya ska ligga i.
                 Dictionary<string, decimal> newRates = new Dictionary<string, decimal>();
+                //Sätter sek till 1. 
                 newRates["SEK"] = 1m;
+                //Går igenom alla currencies
                 foreach (Currency currency in Currency.AllCurrencies)
                 {
+                    //Hoppar över kronan och tar med de valor vi vill ha.
                     if (currency != Currency.SEK && rates.TryGetProperty(currency.Code, out JsonElement value))
                     {
+                        //Får ut hur mycket vi ska ha per krona.
                         decimal perSek = value.GetDecimal();
+                        //Kollar så det inte är minderän 0 för då har något gått fel.
                         if (perSek <= 0)
                         {
                             return false;
                         }
+                        //Vänder på det så vi får hur mycket en krona är värda av dem och sen avrundar.
                         newRates[currency.Code] = Math.Round(1m / perSek, 4);
                     }
                 }
-
+                //Kopierar över det nya kurserna
                 foreach (var pair in newRates)
                 {
                     RatesToSEK[pair.Key] = pair.Value;
                 }
+                //Sätter tiden så vi vet när vi behöver uppdatera igen.
                 LastRateUpdate = DateTime.Now;
+                //Ladda över et till fil också så att vi har det när vi startar pogrammet nästa gång.
                 SaveRatesToFile();
                 return true;
             }

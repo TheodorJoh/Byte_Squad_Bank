@@ -222,7 +222,7 @@ namespace Byte_Squad_Bank.Modules
         // void
         public void CheckTransactionsTimer()
         {
-            if((DateTime.Now - lastTimeCheck).TotalMinutes >= 15)
+            if((DateTime.Now - lastTimeCheck).TotalMinutes >= 1)
             {
                 CompletePendingTransactions();
                 lastTimeCheck = DateTime.Now;
