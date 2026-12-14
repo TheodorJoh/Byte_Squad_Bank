@@ -99,7 +99,6 @@ namespace Byte_Squad_Bank.Modules
 
             Console.WriteLine("1. Customer");
             Console.WriteLine("2. Admin");
-            Console.WriteLine("3. SystemOwner");
             Console.Write("Välj roll: ");
 
             string? choice = Console.ReadLine();
